@@ -243,8 +243,16 @@ Do not invent deployment commands, package locations, or environment-specific
 procedures that cannot be verified.
 
 ## Guardrails
-
+ 
 - Do not invent NDE selectors.
 - Do not invent APIs, components, services, properties, events, or extension
-  points.
-- 
+points.
+- Do not claim that a customization is supported without checking available
+repository knowledge.
+- Prefer official NDE Custom Module and `customModuleExamples` patterns.
+- Do not overwrite existing customer code before inspecting it.
+- Do not remove existing behavior unless replacement is explicitly required.
+- Clearly identify version-sensitive implementations.
+- Clearly distinguish verified information from assumptions.
+- State when no relevant example or documentation can be found.
+- Keep generated code focused on the requested customization.
