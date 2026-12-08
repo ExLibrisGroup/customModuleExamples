@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>testing</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">testing</h1>
+</header>
+<h1 id="nde-customization-testing">NDE Customization Testing</h1>
+<h2 id="introduction">1. Introduction</h2>
+<p>Testing is essential for both standard branding and advanced Angular
+customization.</p>
+<p>A successful build does not guarantee that a customization works
+correctly in NDE.</p>
+<p>Testing must verify the actual behavior of the customization in the
+target environment.</p>
+<p>The June 2025 presentation identifies three relevant activities:</p>
+<ul>
+<li>Local testing with <code>useLocalCustomPackage</code></li>
+<li>Proxy-based local testing</li>
+<li>Uploading the customization package to a view</li>
+</ul>
+<p>This guide combines those documented approaches with recommended
+engineering validation practices.</p>
+<h2 id="testing-levels">2. Testing Levels</h2>
+<p>NDE customization testing can be divided into:</p>
+<ol type="1">
+<li>Build validation</li>
+<li>Local integration testing</li>
+<li>Functional testing</li>
+<li>Visual testing</li>
+<li>Accessibility testing</li>
+<li>Deployment validation</li>
+<li>Regression testing</li>
+</ol>
+<p>Not every customization requires the same level of testing.</p>
+<p>However, component replacement and external integrations generally
+require more extensive validation than simple branding changes.</p>
+<h2 id="build-validation">3. Build Validation</h2>
+<p>For advanced customization, run:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span></code></pre></div>
+<p>Verify:</p>
+<ul>
+<li>The command succeeds.</li>
+<li>No compilation errors remain.</li>
+<li>The expected ZIP is generated.</li>
+<li>The output corresponds to the configured institution and view.</li>
+</ul>
+<p>The June 2025 presentation identifies:</p>
+<p><code>build-settings.env</code></p>
+<p>as the configuration file containing institution and view
+information.</p>
+<p>It identifies:</p>
+<p><code>dist/</code></p>
+<p>as the expected location of the generated customization ZIP.</p>
+<h3 id="important">Important</h3>
+<p>Successful compilation proves that the project builds.</p>
+<p>It does not prove that NDE can load or correctly execute the
+customization.</p>
+<h2 id="local-testing-with-uselocalcustompackage">4. Local Testing with
+useLocalCustomPackage</h2>
+<p>The June 2025 presentation explicitly identifies local testing
+using:</p>
+<p><code>useLocalCustomPackage</code></p>
+<p>The parameter is associated with the local customization testing
+workflow.</p>
+<p>A commonly referenced form is:</p>
+<p><code>useLocalCustomPackage=true</code></p>
+<p>However, the supplied presentations do not provide the complete URL
+syntax or local server configuration.</p>
+<p>Do not assume that adding the parameter alone is sufficient.</p>
+<h3 id="required-verification">Required Verification</h3>
+<p>Consult the compatible Custom Module repository for:</p>
+<ul>
+<li>Development server requirements</li>
+<li>URL format</li>
+<li>Local package location</li>
+<li>Port configuration</li>
+<li>Required browser settings</li>
+</ul>
+<h3 id="testing-goals">Testing Goals</h3>
+<p>Verify:</p>
+<ol type="1">
+<li>The local customization package loads.</li>
+<li>Custom components initialize.</li>
+<li>Expected selectors are recognized.</li>
+<li>Components appear in the correct locations.</li>
+<li>Browser console errors are absent.</li>
+<li>Application functionality remains available.</li>
+</ol>
+<h2 id="proxy-based-testing">5. Proxy-Based Testing</h2>
+<p>The June 2025 presentation also identifies proxy-based local
+testing.</p>
+<p>The exact proxy configuration is not provided in the slides.</p>
+<p>Follow the matching Custom Module project instructions.</p>
+<h3 id="testing-goals-1">Testing Goals</h3>
+<p>Proxy-based testing should confirm:</p>
+<ul>
+<li>Local resources are accessible.</li>
+<li>NDE loads the intended customization.</li>
+<li>Network requests succeed.</li>
+<li>Custom components render correctly.</li>
+<li>The application remains functional.</li>
+</ul>
+<p>Do not invent proxy configuration commands based solely on the
+presentation.</p>
+<h2 id="component-placement-testing">6. Component Placement Testing</h2>
+<p>For advanced customization, verify the selected placement mode.</p>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Expected Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-before</code></td>
+<td>Custom component appears before the original</td>
+</tr>
+<tr>
+<td><code>-after</code></td>
+<td>Custom component appears after the original</td>
+</tr>
+<tr>
+<td><code>-top</code></td>
+<td>Custom component appears first inside the original</td>
+</tr>
+<tr>
+<td><code>-bottom</code></td>
+<td>Custom component appears last inside the original</td>
+</tr>
+<tr>
+<td>No suffix</td>
+<td>Custom component replaces the original</td>
+</tr>
+</tbody>
+</table>
+<p>The June 2025 presentation documents these five modes.</p>
+<p>The August 2024 presentation documents only before, after, and
+replacement.</p>
+<p>Verify that the target NDE release supports the intended placement
+mode.</p>
+<h2 id="functional-testing">7. Functional Testing</h2>
+<p>Test the affected user journeys.</p>
+<p>Depending on the customization, these may include:</p>
+<ul>
+<li>Homepage</li>
+<li>Search</li>
+<li>Brief results</li>
+<li>Full record display</li>
+<li>Navigation</li>
+<li>External links</li>
+<li>User interactions</li>
+</ul>
+<p>For replacement components, verify that required original
+functionality remains available.</p>
+<h2 id="visual-testing">8. Visual Testing</h2>
+<p>Verify:</p>
+<ul>
+<li>Layout</li>
+<li>Colors</li>
+<li>Typography</li>
+<li>Icons</li>
+<li>Images</li>
+<li>Spacing</li>
+<li>Responsive behavior</li>
+<li>Theme compatibility</li>
+</ul>
+<p>Test at representative desktop, tablet, and mobile viewport
+widths.</p>
+<p>Check for:</p>
+<ul>
+<li>Overlapping elements</li>
+<li>Hidden controls</li>
+<li>Horizontal scrolling</li>
+<li>Truncated content</li>
+<li>Incorrect alignment</li>
+</ul>
+<h2 id="accessibility-testing">9. Accessibility Testing</h2>
+<p>Recommended checks include:</p>
+<ul>
+<li>Keyboard navigation</li>
+<li>Visible focus indicators</li>
+<li>Screen-reader labels</li>
+<li>Semantic HTML</li>
+<li>Color contrast</li>
+<li>Accessible links</li>
+<li>Appropriate heading structure</li>
+<li>Responsive zoom behavior</li>
+</ul>
+<p>For multilingual interfaces, verify text direction and reading
+order.</p>
+<h2 id="browser-developer-tools">10. Browser Developer Tools</h2>
+<p>Use browser developer tools to inspect runtime behavior.</p>
+<h3 id="console">Console</h3>
+<p>Look for:</p>
+<ul>
+<li>JavaScript exceptions</li>
+<li>Angular errors</li>
+<li>Missing dependencies</li>
+<li>Failed initialization</li>
+<li>Warnings</li>
+</ul>
+<h3 id="network">Network</h3>
+<p>Look for:</p>
+<ul>
+<li>Missing JavaScript bundles</li>
+<li>Failed remote-module requests</li>
+<li>Missing assets</li>
+<li>Incorrect URLs</li>
+<li>Content Security Policy failures</li>
+</ul>
+<h3 id="elements">Elements</h3>
+<p>Inspect:</p>
+<ul>
+<li>Rendered components</li>
+<li>CSS rules</li>
+<li>Custom properties</li>
+<li>SVG icons</li>
+<li>DOM structure</li>
+</ul>
+<p>Do not interpret the presence of a DOM element as proof that it is a
+supported NDE extension point.</p>
+<h2 id="external-integration-testing">11. External Integration
+Testing</h2>
+<p>For JavaScript integrations and add-ons:</p>
+<ol type="1">
+<li>Verify the external service loads.</li>
+<li>Verify its configuration.</li>
+<li>Test expected functionality.</li>
+<li>Test service unavailability.</li>
+<li>Review privacy and security behavior.</li>
+<li>Check performance impact.</li>
+<li>Verify accessibility.</li>
+</ol>
+<p>An unavailable external service should not unnecessarily block core
+discovery functionality.</p>
+<h2 id="regression-testing">12. Regression Testing</h2>
+<p>Retest customizations after:</p>
+<ul>
+<li>NDE upgrades</li>
+<li>Custom Module upgrades</li>
+<li>Angular dependency changes</li>
+<li>Theme changes</li>
+<li>Selector changes</li>
+<li>Add-on updates</li>
+</ul>
+<p>Pay particular attention to component replacements and customizations
+that depend on application state.</p>
+<h2 id="test-evidence">13. Test Evidence</h2>
+<p>Record:</p>
+<ul>
+<li>NDE version</li>
+<li>Custom Module revision</li>
+<li>Node.js version</li>
+<li>npm version</li>
+<li>Build command</li>
+<li>Build result</li>
+<li>Generated ZIP</li>
+<li>Target institution and view</li>
+<li>Testing method</li>
+<li>Browser</li>
+<li>Expected behavior</li>
+<li>Actual behavior</li>
+<li>Console errors</li>
+<li>Screenshots where useful</li>
+</ul>
+<p>A customization should only be described as runtime-verified after
+its behavior has actually been tested.</p>
+<h2 id="testing-checklist">14. Testing Checklist</h2>
+<h3 id="build">Build</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Dependencies installed</label></li>
+<li><label><input type="checkbox" />Build successful</label></li>
+<li><label><input type="checkbox" />ZIP generated</label></li>
+<li><label><input type="checkbox" />Institution/view
+verified</label></li>
+</ul>
+<h3 id="runtime">Runtime</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Package loads</label></li>
+<li><label><input type="checkbox" />Components initialize</label></li>
+<li><label><input type="checkbox" />Selectors work</label></li>
+<li><label><input type="checkbox" />Placement is correct</label></li>
+<li><label><input type="checkbox" />No blocking console
+errors</label></li>
+</ul>
+<h3 id="functionality">Functionality</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Required behavior works</label></li>
+<li><label><input type="checkbox" />Original functionality
+preserved</label></li>
+<li><label><input type="checkbox" />Navigation works</label></li>
+<li><label><input type="checkbox" />External links work</label></li>
+</ul>
+<h3 id="visual-and-accessibility">Visual and Accessibility</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Desktop tested</label></li>
+<li><label><input type="checkbox" />Mobile tested</label></li>
+<li><label><input type="checkbox" />Keyboard tested</label></li>
+<li><label><input type="checkbox" />Contrast checked</label></li>
+<li><label><input type="checkbox" />Supported languages
+tested</label></li>
+</ul>
+<h3 id="deployment">Deployment</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Target view verified</label></li>
+<li><label><input type="checkbox" />Previous package
+preserved</label></li>
+<li><label><input type="checkbox" />Production smoke test
+completed</label></li>
+<li><label><input type="checkbox" />Rollback approach
+documented</label></li>
+</ul>
+<h2 id="references">15. References</h2>
+<p>Primary source:</p>
+<p>NDE Customization Concept, June 2025.</p>
+<p>Relevant slides: 18–19.</p>
+<p>Supporting sources:</p>
+<p>NDE Customization Concept, August 2024, slides 18–19.</p>
+<p>NDE Customization Best Practices, 2025, slides 3–6.</p>
+<p>The detailed test checklist is recommended engineering practice, not
+a verbatim procedure from the presentations.</p>
+<p>Related documentation:</p>
+<ul>
+<li><a href="setup.md">Setup</a></li>
+<li><a href="components-and-selectors.md">Components and
+Selectors</a></li>
+<li><a href="deployment.md">Deployment</a></li>
+<li><a href="troubleshooting.md">Troubleshooting</a></li>
+</ul>
+</body>
+</html>

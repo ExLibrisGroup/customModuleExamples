@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>homepage-header-footer</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">homepage-header-footer</h1>
+</header>
+<h1 id="nde-homepage-header-footer-and-page-titles">NDE Homepage,
+Header, Footer, and Page Titles</h1>
+<h2 id="introduction">1. Introduction</h2>
+<p>Primo NDE supports customization of several common interface areas
+without requiring Angular development.</p>
+<p>These include:</p>
+<ul>
+<li>Homepage background</li>
+<li>Homepage content</li>
+<li>Homepage styling</li>
+<li>Header</li>
+<li>Footer</li>
+<li>Language-specific content</li>
+<li>Page titles and labels</li>
+</ul>
+<p>These customizations use the standard NDE customization package.</p>
+<h2 id="customization-package-structure">2. Customization Package
+Structure</h2>
+<p>Homepage resources belong under:</p>
+<p><code>assets/homepage/</code></p>
+<p>Header and footer resources belong under:</p>
+<p><code>assets/header-footer/</code></p>
+<p>Typical structure:</p>
+<pre class="text"><code>assets/
+├── homepage/
+│   ├── homepage_background.svg
+│   ├── homepage.css
+│   └── homepage_&lt;language_code&gt;.html
+└── header-footer/
+    ├── header.html
+    ├── footer.html
+    ├── header_&lt;language_code&gt;.html
+    └── footer_&lt;language_code&gt;.html</code></pre>
+<p>The exact files depend on the institution’s language
+configuration.</p>
+<h2 id="homepage-background">3. Homepage Background</h2>
+<p>To customize the homepage background, use:</p>
+<p><code>assets/homepage/homepage_background.svg</code></p>
+<p>The 2025 Best Practices presentation identifies this filename as the
+supported background image resource.</p>
+<h3 id="recommendations">Recommendations</h3>
+<p>Use an SVG that:</p>
+<ul>
+<li>Scales across screen sizes</li>
+<li>Does not obscure search controls</li>
+<li>Maintains sufficient contrast</li>
+<li>Avoids excessive visual complexity</li>
+<li>Has a reasonable file size</li>
+</ul>
+<p>Test the result on desktop and mobile devices.</p>
+<h2 id="homepage-html">4. Homepage HTML</h2>
+<p>NDE supports adding HTML content below the search box on the landing
+page.</p>
+<p>Use:</p>
+<p><code>assets/homepage/homepage_&lt;language_code&gt;.html</code></p>
+<p>Replace <code>&lt;language_code&gt;</code> with the appropriate
+language identifier.</p>
+<p>The 2025 Best Practices presentation emphasizes providing the
+relevant file for each supported language.</p>
+<h3 id="example-homepage-content">Example Homepage Content</h3>
+<p>The following is an illustrative HTML example:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">section</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;library-homepage-content&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>Welcome to the Library<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    Search books, articles, journals, and other</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    resources available through our library.</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">nav</span><span class="ot"> aria-label</span><span class="op">=</span><span class="st">&quot;Library resources&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;/library-services&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>          Library Services</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;/research-help&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>          Research Help</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">section</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>This example is original documentation content, not code extracted
+from the presentations.</p>
+<p>Replace the URLs with valid institutional destinations.</p>
+<h3 id="recommendations-1">Recommendations</h3>
+<ul>
+<li>Use semantic HTML.</li>
+<li>Keep content concise.</li>
+<li>Avoid unnecessary scripts.</li>
+<li>Ensure links are accessible.</li>
+<li>Provide language-specific translations.</li>
+<li>Test content at different viewport widths.</li>
+</ul>
+<h2 id="homepage-css">5. Homepage CSS</h2>
+<p>Use:</p>
+<p><code>assets/homepage/homepage.css</code></p>
+<p>This file controls styling specific to the homepage.</p>
+<h3 id="example">Example</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.library-homepage-content</span> {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">max-width</span><span class="ch">:</span> <span class="dv">960</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">margin</span><span class="ch">:</span> <span class="dv">2</span><span class="dt">rem</span> <span class="bu">auto</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">padding</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">rem</span><span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">.library-homepage-content</span> h2 {</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">margin-bottom</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">rem</span><span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">.library-homepage-content</span> ul {</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">display</span><span class="ch">:</span> <span class="dv">flex</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">flex-wrap</span><span class="ch">:</span> <span class="dv">wrap</span><span class="op">;</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">gap</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">rem</span><span class="op">;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">padding</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">list-style</span><span class="ch">:</span> <span class="dv">none</span><span class="op">;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>This is an illustrative stylesheet.</p>
+<p>It should be adapted and tested against the actual homepage HTML.</p>
+<h2 id="homepage-heading">6. Homepage Heading</h2>
+<p>The 2025 Best Practices presentation identifies the label:</p>
+<p><code>nde.landing.header</code></p>
+<p>This label can be customized through the relevant code table.</p>
+<p>Use the supported NDE label configuration rather than manipulating
+the heading through JavaScript.</p>
+<h2 id="custom-header">7. Custom Header</h2>
+<p>Headers provide a location for common information displayed at the
+top of the NDE interface.</p>
+<p>Use:</p>
+<p><code>assets/header-footer/header.html</code></p>
+<p>For language-specific headers:</p>
+<p><code>assets/header-footer/header_&lt;language_code&gt;.html</code></p>
+<h3 id="example-1">Example</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">header</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;library-custom-header&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    Welcome to the University Library</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">header</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>This is an illustrative example.</p>
+<h3 id="recommendations-2">Recommendations</h3>
+<p>Headers should:</p>
+<ul>
+<li>Avoid duplicating existing navigation</li>
+<li>Remain accessible</li>
+<li>Work on mobile devices</li>
+<li>Avoid excessive height</li>
+<li>Preserve the usability of NDE search and navigation</li>
+</ul>
+<h2 id="custom-footer">8. Custom Footer</h2>
+<p>Footers provide a location for information displayed at the bottom of
+the interface.</p>
+<p>Use:</p>
+<p><code>assets/header-footer/footer.html</code></p>
+<p>For language-specific footers:</p>
+<p><code>assets/header-footer/footer_&lt;language_code&gt;.html</code></p>
+<h3 id="source-derived-footer-example">Source-Derived Footer
+Example</h3>
+<p>The following example is normalized from the 2025 Best Practices
+presentation.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">footer</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ot">  style</span><span class="op">=</span><span class="st">&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="st">    text-align: center;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="st">    padding: 1em;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="st">    background-color: #f2f2f2;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="st">    font-size: 0.9em;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="dt">&gt;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">a</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="ot">      href</span><span class="op">=</span><span class="st">&quot;/privacy-policy.html&quot;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="ot">      target</span><span class="op">=</span><span class="st">&quot;_blank&quot;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ot">      rel</span><span class="op">=</span><span class="st">&quot;noopener noreferrer&quot;</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="ot">    </span><span class="dt">&gt;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>      Privacy Policy</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    |</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">a</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="ot">      href</span><span class="op">=</span><span class="st">&quot;/accessibility-statement.html&quot;</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="ot">      target</span><span class="op">=</span><span class="st">&quot;_blank&quot;</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="ot">      rel</span><span class="op">=</span><span class="st">&quot;noopener noreferrer&quot;</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="ot">    </span><span class="dt">&gt;</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>      Accessibility Statement</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    |</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">a</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="ot">      href</span><span class="op">=</span><span class="st">&quot;/terms-of-use.html&quot;</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="ot">      target</span><span class="op">=</span><span class="st">&quot;_blank&quot;</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="ot">      rel</span><span class="op">=</span><span class="st">&quot;noopener noreferrer&quot;</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="ot">    </span><span class="dt">&gt;</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>      Terms of Use</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span><span class="dv">&amp;copy;</span> 2025 Your Library Name<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">footer</span><span class="dt">&gt;</span></span></code></pre></div>
+<h3 id="normalization-notes">Normalization Notes</h3>
+<p>The original presentation contains a malformed document-type
+fragment.</p>
+<p>It has been removed because this file represents a footer fragment
+rather than a complete HTML document.</p>
+<p>The <code>rel="noopener noreferrer"</code> attributes were added as a
+security improvement for links opening in new tabs.</p>
+<p>Replace all example URLs and institutional information.</p>
+<h2 id="multilingual-customization">9. Multilingual Customization</h2>
+<p>NDE supports language-specific homepage, header, and footer
+content.</p>
+<p>Examples:</p>
+<pre class="text"><code>homepage_&lt;language_code&gt;.html
+header_&lt;language_code&gt;.html
+footer_&lt;language_code&gt;.html</code></pre>
+<p>Use the language codes configured for the institution.</p>
+<p>Do not assume a particular language-code format without verifying the
+NDE configuration.</p>
+<h3 id="recommendations-3">Recommendations</h3>
+<p>For every enabled language:</p>
+<ol type="1">
+<li>Provide translated content.</li>
+<li>Verify that the correct file loads.</li>
+<li>Test text direction.</li>
+<li>Check responsive layout.</li>
+<li>Verify accessibility.</li>
+<li>Test links.</li>
+</ol>
+<p>For right-to-left languages, pay particular attention to alignment,
+reading order, and mixed-direction content.</p>
+<h2 id="page-titles">10. Page Titles</h2>
+<p>The 2025 Best Practices presentation documents page-title
+customization through:</p>
+<p>Configuration &gt; Discovery &gt; Display Configuration &gt;
+Labels</p>
+<p>Use the Header/Footer Titles Labels code table.</p>
+<h3 id="supported-labels-documented-in-the-presentation">Supported
+Labels Documented in the Presentation</h3>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Example Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.title</code></td>
+<td><code>Discovery</code></td>
+</tr>
+<tr>
+<td><code>main.description</code></td>
+<td><code>Discovery - {{query}}</code></td>
+</tr>
+<tr>
+<td><code>nui.full.display.title</code></td>
+<td><code>Primo by Ex Libris</code></td>
+</tr>
+<tr>
+<td><code>nui.brief.title</code></td>
+<td><code>{{recordTitle}} - {{institutionName}}</code></td>
+</tr>
+</tbody>
+</table>
+<p>These values are taken from the 2025 Best Practices presentation.</p>
+<h3 id="dynamic-placeholders">Dynamic Placeholders</h3>
+<p>Some labels include placeholders such as:</p>
+<pre class="text"><code>{{query}}
+{{recordTitle}}
+{{institutionName}}</code></pre>
+<p>These placeholders are replaced with contextual information where
+supported.</p>
+<p>Preserve placeholder syntax when editing labels.</p>
+<h2 id="testing">11. Testing</h2>
+<p>After making changes:</p>
+<ul>
+<li>Verify homepage background.</li>
+<li>Verify homepage HTML.</li>
+<li>Verify homepage CSS.</li>
+<li>Verify header.</li>
+<li>Verify footer.</li>
+<li>Verify language-specific files.</li>
+<li>Verify page titles.</li>
+<li>Test desktop and mobile layouts.</li>
+<li>Test keyboard navigation.</li>
+<li>Check accessibility.</li>
+<li>Verify links.</li>
+</ul>
+<h2 id="troubleshooting">12. Troubleshooting</h2>
+<h3 id="homepage-content-does-not-appear">Homepage Content Does Not
+Appear</h3>
+<p>Check:</p>
+<ul>
+<li>Filename</li>
+<li>Language code</li>
+<li>Package structure</li>
+<li>Uploaded package</li>
+<li>HTML syntax</li>
+</ul>
+<h3 id="header-or-footer-does-not-appear">Header or Footer Does Not
+Appear</h3>
+<p>Verify the files are located under:</p>
+<p><code>assets/header-footer/</code></p>
+<p>Check whether the expected language-specific variant exists.</p>
+<h3 id="css-is-not-applied">CSS Is Not Applied</h3>
+<p>Verify:</p>
+<p><code>assets/homepage/homepage.css</code></p>
+<p>Inspect browser developer tools for missing resources or conflicting
+rules.</p>
+<h3 id="page-title-is-incorrect">Page Title Is Incorrect</h3>
+<p>Check the configured label and preserve the required
+placeholders.</p>
+<h2 id="best-practices">13. Best Practices</h2>
+<ul>
+<li>Use supported homepage and header/footer files.</li>
+<li>Keep HTML semantic and accessible.</li>
+<li>Provide translations for supported languages.</li>
+<li>Avoid excessive content above search controls.</li>
+<li>Avoid injecting scripts into static HTML fragments.</li>
+<li>Keep external links current.</li>
+<li>Test all major NDE pages.</li>
+<li>Retest after upgrades.</li>
+</ul>
+<h2 id="references">14. References</h2>
+<p>Primary source:</p>
+<p>NDE Customization Best Practices, 2025.</p>
+<p>Relevant slides: 11, 12, 16.</p>
+<p>Related documentation:</p>
+<ul>
+<li><a href="themes-and-branding.md">Themes and Branding</a></li>
+<li><a href="icons-and-images.md">Icons and Images</a></li>
+<li><a href="testing.md">Testing</a></li>
+<li><a href="deployment.md">Deployment</a></li>
+</ul>
+</body>
+</html>

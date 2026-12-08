@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>components-and-selectors</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">components-and-selectors</h1>
+</header>
+<h1 id="nde-components-and-customization-selectors">NDE Components and
+Customization Selectors</h1>
+<h2 id="introduction">1. Introduction</h2>
+<p>Advanced Primo Next Discovery Experience (NDE) customization allows
+developers to extend or replace supported Angular components without
+modifying the core NDE application.</p>
+<p>The customization framework uses:</p>
+<ul>
+<li>Angular components</li>
+<li>Supported NDE extension points</li>
+<li>Component selectors</li>
+<li>Component mapping</li>
+<li>Placement modifiers</li>
+<li>Dynamically loaded customization modules</li>
+</ul>
+<p>The fundamental requirement is that the target NDE component must
+expose a supported customization extension point.</p>
+<p>Creating a custom Angular component does not automatically make it
+possible to attach that component anywhere in the NDE interface.</p>
+<p>This guide explains how to identify supported customization
+locations, create custom components, configure selector mappings, and
+validate the resulting behavior.</p>
+<hr />
+<h2 id="how-component-customization-works">2. How Component
+Customization Works</h2>
+<p>NDE customization separates the original application component from
+the institution-developed customization.</p>
+<p>The general process is:</p>
+<ol type="1">
+<li>An NDE component exposes a customization extension point.</li>
+<li>A developer creates a custom Angular component.</li>
+<li>The developer associates the custom component with an NDE
+selector.</li>
+<li>The customization package is compiled.</li>
+<li>NDE loads the customization module.</li>
+<li>The customization framework applies the custom component at the
+supported location.</li>
+</ol>
+<p>Depending on the mapping, the custom component may be inserted
+relative to the original component or replace it.</p>
+<h3 id="conceptual-example">Conceptual Example</h3>
+<p>Consider the NDE recommendations component.</p>
+<p>The standard application contains:</p>
+<p><code>NdeRecommendationsComponent</code></p>
+<p>A developer creates:</p>
+<p><code>NdeRecommendationsCustomComponent</code></p>
+<p>The developer then maps the custom component to the supported
+recommendations extension point.</p>
+<p>Conceptually:</p>
+<pre class="text"><code>NDE Recommendations Component
+           |
+           v
+Supported Customization Hook
+           |
+           v
+Component Selector Mapping
+           |
+           v
+Custom Angular Component
+           |
+           v
+Customized NDE Interface</code></pre>
+<p>The exact runtime implementation is managed by NDE.</p>
+<p>Developers should use the supported customization framework rather
+than attempting to reproduce its internal loading behavior.</p>
+<hr />
+<h2 id="supported-extension-points">3. Supported Extension Points</h2>
+<h3 id="what-is-an-extension-point">3.1 What Is an Extension Point?</h3>
+<p>An extension point is a location in the NDE application where a
+custom Angular component can be integrated.</p>
+<p>Extension points are explicitly supported by the application.</p>
+<p>The June 2025 presentation describes the use of
+<code>BaseCustomDirective</code> to enable customization on selected NDE
+components.</p>
+<h3 id="basecustomdirective">3.2 BaseCustomDirective</h3>
+<p>The presentation shows the following Angular component decorator
+pattern:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>@<span class="fu">Component</span>({</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  selector<span class="op">:</span> <span class="st">&#39;...&#39;</span><span class="op">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  templateUrl<span class="op">:</span> <span class="st">&#39;...&#39;</span><span class="op">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  styleUrls<span class="op">:</span> [<span class="st">&#39;...&#39;</span>]<span class="op">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  hostDirectives<span class="op">:</span> [BaseCustomDirective]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+<p>This is a partial source-derived example.</p>
+<p>It illustrates how an NDE component can expose customization
+support.</p>
+<p>It is not a complete standalone Angular component.</p>
+<h3 id="important-limitation">3.3 Important Limitation</h3>
+<p>Not every NDE component necessarily includes
+<code>BaseCustomDirective</code>.</p>
+<p>Therefore, not every component can automatically be extended or
+replaced.</p>
+<p>Before developing a customization:</p>
+<ol type="1">
+<li>Identify the relevant NDE component.</li>
+<li>Verify that the component exposes a supported customization
+hook.</li>
+<li>Identify the correct selector.</li>
+<li>Determine which placement options are supported.</li>
+<li>Confirm compatibility with the deployed NDE version.</li>
+</ol>
+<h3 id="where-to-find-supported-selectors">3.4 Where to Find Supported
+Selectors</h3>
+<p>The supplied presentations demonstrate selectors but do not provide a
+complete catalog of supported NDE customization selectors.</p>
+<p>Potential sources for verification include:</p>
+<ul>
+<li>Official NDE customization documentation</li>
+<li>The compatible Custom Module repository</li>
+<li>Published customization examples</li>
+<li>Supported extension-point documentation</li>
+<li>Product support guidance</li>
+</ul>
+<p>Do not assume that an Angular selector observed in browser developer
+tools is automatically a supported customization selector.</p>
+<p>The component must expose the required customization mechanism.</p>
+<hr />
+<h2 id="creating-a-custom-angular-component">4. Creating a Custom
+Angular Component</h2>
+<p>The June 2025 presentation demonstrates creating a regular Angular
+component.</p>
+<h3 id="generate-the-component">4.1 Generate the Component</h3>
+<p>From the Custom Module project directory:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ng</span> g c NdeRecommendationCustom</span></code></pre></div>
+<p>If Angular CLI is installed locally, the equivalent invocation may
+be:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> ng g c NdeRecommendationCustom</span></code></pre></div>
+<p>The exact generated files depend on the Angular CLI and project
+configuration.</p>
+<h3 id="historical-command-difference">4.2 Historical Command
+Difference</h3>
+<p>The August 2024 presentation uses:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ng</span> g c NdeRecommendationCustom <span class="at">--module</span><span class="op">=</span>custom1-module</span></code></pre></div>
+<p>The June 2025 presentation uses:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ng</span> g c NdeRecommendationCustom</span></code></pre></div>
+<p>This difference is important.</p>
+<p>The older command explicitly references an Angular module.</p>
+<p>The newer command does not.</p>
+<p>Do not assume that the older module-based command is compatible with
+the current Custom Module project.</p>
+<p>Inspect the checked-out repository and follow its component
+generation conventions.</p>
+<h3 id="example-component">4.3 Example Component</h3>
+<p>The June 2025 presentation demonstrates a component using the
+selector:</p>
+<p><code>nde-recommendations-custom</code></p>
+<p>The following example preserves the documented component structure
+while normalizing TypeScript syntax:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { Component } <span class="im">from</span> <span class="st">&#39;@angular/core&#39;</span><span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>@<span class="fu">Component</span>({</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  selector<span class="op">:</span> <span class="st">&#39;nde-recommendations-custom&#39;</span><span class="op">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  templateUrl<span class="op">:</span> <span class="st">&#39;./recommendations-custom.component.html&#39;</span><span class="op">,</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  styleUrls<span class="op">:</span> [<span class="st">&#39;./recommendations-custom.component.scss&#39;</span>]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">class</span> NdeRecommendationsCustomComponent {</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>This is an illustrative component definition.</p>
+<p>The actual generated filenames, imports, and registration
+requirements depend on the Custom Module project version.</p>
+<h3 id="component-template">4.4 Component Template</h3>
+<p>A minimal illustrative template could contain:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;custom-recommendations&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>Library Recommendations<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Additional library recommendations can appear here.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>This HTML is an original documentation example, not a verified
+excerpt from the presentations.</p>
+<h3 id="component-styles">4.5 Component Styles</h3>
+<p>An illustrative stylesheet could contain:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode scss"><code class="sourceCode scss"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.custom-recommendations</span> {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">padding</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">rem</span><span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">.custom-recommendations</span> h2 {</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">margin-bottom</span><span class="ch">:</span> <span class="dv">0.5</span><span class="dt">rem</span><span class="op">;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>This is an original styling example.</p>
+<p>It does not depend on undocumented NDE CSS classes.</p>
+<h3 id="important">4.6 Important</h3>
+<p>At this stage, the custom Angular component exists only in the
+customization project.</p>
+<p>It has not yet been connected to an NDE extension point.</p>
+<p>That connection is established through component mapping.</p>
+<hr />
+<h2 id="understanding-component-selectors">5. Understanding Component
+Selectors</h2>
+<p>There are two selector concepts developers must distinguish.</p>
+<h3 id="custom-angular-component-selector">5.1 Custom Angular Component
+Selector</h3>
+<p>The Angular component decorator defines the selector used to identify
+the custom component.</p>
+<p>Example:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>selector<span class="op">:</span> <span class="st">&#39;nde-recommendations-custom&#39;</span></span></code></pre></div>
+<p>This identifies the institution-developed Angular component.</p>
+<h3 id="nde-customization-selector">5.2 NDE Customization Selector</h3>
+<p>The component mapping identifies the NDE extension point.</p>
+<p>Example:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;nde-recommendations&#39;</span></span></code></pre></div>
+<p>This identifies the location in NDE where the custom component should
+be applied.</p>
+<h3 id="why-the-difference-matters">5.3 Why the Difference Matters</h3>
+<p>The two selectors serve different purposes.</p>
+<table>
+<colgroup>
+<col style="width: 52%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nde-recommendations-custom</code></td>
+<td>Identifies the custom Angular component</td>
+</tr>
+<tr>
+<td><code>nde-recommendations</code></td>
+<td>Identifies the NDE customization extension point</td>
+</tr>
+</tbody>
+</table>
+<p>The mapping connects them.</p>
+<p>A common mistake is assuming that the custom component’s Angular
+selector must be identical to the NDE extension-point selector.</p>
+<p>The June 2025 example demonstrates that they can differ.</p>
+<hr />
+<h2 id="component-mapping">6. Component Mapping</h2>
+<h3 id="mapping-file">6.1 Mapping File</h3>
+<p>The June 2025 presentation identifies the following file:</p>
+<p><code>customComponentMappings.ts</code></p>
+<p>This file contains mappings between NDE customization selectors and
+custom Angular components.</p>
+<h3 id="mapping-structure">6.2 Mapping Structure</h3>
+<p>The presentation uses a TypeScript <code>Map</code>.</p>
+<p>The following example preserves the documented mapping structure:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nde-recommendations&#39;</span><span class="op">,</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p>This example is based on the June 2025 presentation.</p>
+<p>The component class must be imported or otherwise made available
+according to the project’s structure.</p>
+<h3 id="understanding-the-mapping">6.3 Understanding the Mapping</h3>
+<p>The mapping contains:</p>
+<p><strong>Key</strong></p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;nde-recommendations&#39;</span></span></code></pre></div>
+<p>The supported NDE customization selector.</p>
+<p><strong>Value</strong></p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>NdeRecommendationsCustomComponent</span></code></pre></div>
+<p>The custom Angular component class.</p>
+<h3 id="component-imports">6.4 Component Imports</h3>
+<p>In a typical TypeScript project, the custom component must be
+imported before it can be referenced.</p>
+<p>For example:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { NdeRecommendationsCustomComponent }</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="im">from</span> <span class="st">&#39;./path-to-component/recommendations-custom.component&#39;</span><span class="op">;</span></span></code></pre></div>
+<p>The import path above is a placeholder.</p>
+<p>It is not a verified path from the NDE Custom Module repository.</p>
+<p>Use the actual path generated by the project.</p>
+<h3 id="multiple-mappings">6.5 Multiple Mappings</h3>
+<p>A TypeScript <code>Map</code> can contain multiple entries.</p>
+<p>Conceptually:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nde-recommendations-before&#39;</span><span class="op">,</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">,</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;another-supported-selector-after&#39;</span><span class="op">,</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    AnotherCustomComponent</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p>The second selector and component are illustrative placeholders.</p>
+<p>They do not represent a verified NDE extension point.</p>
+<p>Only use selector names confirmed to be supported by the target NDE
+version.</p>
+<hr />
+<h2 id="component-placement-options">7. Component Placement Options</h2>
+<p>The June 2025 presentation documents five placement modes.</p>
+<p>These are controlled through suffixes appended to the NDE
+customization selector.</p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 27%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Suffix</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before</td>
+<td><code>-before</code></td>
+<td>Insert before the original NDE component</td>
+</tr>
+<tr>
+<td>After</td>
+<td><code>-after</code></td>
+<td>Insert after the original NDE component</td>
+</tr>
+<tr>
+<td>Top</td>
+<td><code>-top</code></td>
+<td>Insert as the first element inside the original component</td>
+</tr>
+<tr>
+<td>Bottom</td>
+<td><code>-bottom</code></td>
+<td>Insert as the last element inside the original component</td>
+</tr>
+<tr>
+<td>Replace</td>
+<td>No suffix</td>
+<td>Replace the original NDE component</td>
+</tr>
+</tbody>
+</table>
+<p>The suffix is applied to the mapping selector.</p>
+<p>It is not a required suffix for the custom Angular component’s own
+selector.</p>
+<h3 id="before">7.1 Before</h3>
+<p>Use:</p>
+<p><code>-before</code></p>
+<p>Example:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nde-recommendations-before&#39;</span><span class="op">,</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p>Expected behavior:</p>
+<pre class="text"><code>Custom Recommendations Component
+--------------------------------
+Original NDE Recommendations Component</code></pre>
+<p>The custom component appears before the original component.</p>
+<h3 id="after">7.2 After</h3>
+<p>Use:</p>
+<p><code>-after</code></p>
+<p>Example:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nde-recommendations-after&#39;</span><span class="op">,</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p>Expected behavior:</p>
+<pre class="text"><code>Original NDE Recommendations Component
+--------------------------------------
+Custom Recommendations Component</code></pre>
+<p>The custom component appears after the original component.</p>
+<h3 id="top">7.3 Top</h3>
+<p>Use:</p>
+<p><code>-top</code></p>
+<p>Example:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nde-recommendations-top&#39;</span><span class="op">,</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p>Expected behavior:</p>
+<pre class="text"><code>Original NDE Recommendations Component
+|
++-- Custom Component
+|
++-- Original Component Content</code></pre>
+<p>The custom component is inserted as the first element inside the
+original component.</p>
+<h3 id="bottom">7.4 Bottom</h3>
+<p>Use:</p>
+<p><code>-bottom</code></p>
+<p>Example:</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nde-recommendations-bottom&#39;</span><span class="op">,</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p>Expected behavior:</p>
+<pre class="text"><code>Original NDE Recommendations Component
+|
++-- Original Component Content
+|
++-- Custom Component</code></pre>
+<p>The custom component is inserted as the last element inside the
+original component.</p>
+<h3 id="replacement">7.5 Replacement</h3>
+<p>Use the selector without a placement suffix.</p>
+<p>Example:</p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nde-recommendations&#39;</span><span class="op">,</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p>Expected behavior:</p>
+<pre class="text"><code>Custom Recommendations Component</code></pre>
+<p>The custom component replaces the original NDE component.</p>
+<h3 id="important-replacement-considerations">Important Replacement
+Considerations</h3>
+<p>Replacement may remove functionality provided by the original
+component.</p>
+<p>Before using replacement:</p>
+<ol type="1">
+<li>Understand the original component’s behavior.</li>
+<li>Identify required data and interactions.</li>
+<li>Determine whether the custom component must reproduce existing
+functionality.</li>
+<li>Test keyboard and screen-reader behavior.</li>
+<li>Test responsive layouts.</li>
+<li>Verify the result after NDE upgrades.</li>
+</ol>
+<p>When the requirement can be satisfied through insertion, insertion is
+generally preferable to complete replacement.</p>
+<hr />
+<h2 id="version-differences-in-placement">8. Version Differences in
+Placement</h2>
+<p>The August 2024 presentation documents three placement options:</p>
+<ul>
+<li>Before</li>
+<li>After</li>
+<li>Replacement</li>
+</ul>
+<p>The June 2025 presentation documents five:</p>
+<ul>
+<li>Before</li>
+<li>After</li>
+<li>Top</li>
+<li>Bottom</li>
+<li>Replacement</li>
+</ul>
+<h3 id="compatibility-table">Compatibility Table</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>August 2024</th>
+<th>June 2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before</td>
+<td>Documented</td>
+<td>Documented</td>
+</tr>
+<tr>
+<td>After</td>
+<td>Documented</td>
+<td>Documented</td>
+</tr>
+<tr>
+<td>Top</td>
+<td>Not documented</td>
+<td>Documented</td>
+</tr>
+<tr>
+<td>Bottom</td>
+<td>Not documented</td>
+<td>Documented</td>
+</tr>
+<tr>
+<td>Replacement</td>
+<td>Documented</td>
+<td>Documented</td>
+</tr>
+</tbody>
+</table>
+<p>The newer presentation should be prioritized when documenting the
+June 2025 architecture.</p>
+<p>However, this does not guarantee that every deployed NDE environment
+supports every placement mode.</p>
+<p>Verify compatibility with the target release.</p>
+<hr />
+<h2 id="historical-mapping-differences">9. Historical Mapping
+Differences</h2>
+<p>The presentations also document differences in mapping
+implementation.</p>
+<h3 id="august-2024">August 2024</h3>
+<p>The earlier presentation identifies:</p>
+<p><code>Custom1-module.modules.ts</code></p>
+<p>The example mapping uses:</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nderecommendations&#39;</span><span class="op">,</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<h3 id="june-2025">June 2025</h3>
+<p>The newer presentation identifies:</p>
+<p><code>customComponentMappings.ts</code></p>
+<p>The example mapping uses:</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nde-recommendations&#39;</span><span class="op">,</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<h3 id="differences">Differences</h3>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 41%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr>
+<th>Topic</th>
+<th>August 2024</th>
+<th>June 2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mapping file</td>
+<td><code>Custom1-module.modules.ts</code></td>
+<td><code>customComponentMappings.ts</code></td>
+</tr>
+<tr>
+<td>Example selector</td>
+<td><code>nderecommendations</code></td>
+<td><code>nde-recommendations</code></td>
+</tr>
+<tr>
+<td>Component generation</td>
+<td>Explicit module argument</td>
+<td>No module argument</td>
+</tr>
+<tr>
+<td>Placement modes</td>
+<td>Three</td>
+<td>Five</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommendation">Recommendation</h3>
+<p>Prefer the June 2025 mapping approach when documenting that version
+of the architecture.</p>
+<p>However, do not assume that the newer selector is supported in every
+environment.</p>
+<p>The actual extension-point selector must be verified against the
+deployed NDE release.</p>
+<hr />
+<h2 id="accessing-nde-application-data">10. Accessing NDE Application
+Data</h2>
+<p>Custom Angular components may need information from the NDE
+application.</p>
+<p>For example, a customization may need to display information related
+to:</p>
+<ul>
+<li>The current search</li>
+<li>Search results</li>
+<li>The displayed record</li>
+<li>User interface state</li>
+</ul>
+<p>These are illustrative requirements.</p>
+<p>The supplied presentations do not provide a complete public
+data-access API.</p>
+<h3 id="ngrx-state-management">10.1 NgRx State Management</h3>
+<p>The June 2025 presentation states that NDE uses NgRx/Redux for
+application state management.</p>
+<p>It also states that data can be accessed through selectors.</p>
+<h3 id="what-the-presentations-do-not-specify">10.2 What the
+Presentations Do Not Specify</h3>
+<p>The presentations do not establish:</p>
+<ul>
+<li>Public NgRx selector names</li>
+<li>Supported import paths</li>
+<li>State interfaces</li>
+<li>Observable types</li>
+<li>Component input contracts</li>
+<li>Compatibility guarantees</li>
+</ul>
+<p>Therefore, this guide does not provide fabricated NgRx imports or
+selectors.</p>
+<h3 id="recommended-approach">10.3 Recommended Approach</h3>
+<p>Before implementing state-dependent functionality:</p>
+<ol type="1">
+<li>Identify the data required by the custom component.</li>
+<li>Check whether the Custom Module project exposes a supported way to
+obtain it.</li>
+<li>Verify the relevant selector or component input.</li>
+<li>Inspect the expected data type.</li>
+<li>Implement the integration.</li>
+<li>Test against the target NDE environment.</li>
+</ol>
+<p>Avoid relying on undocumented internal application state.</p>
+<hr />
+<h2 id="component-inputs-and-outputs">11. Component Inputs and
+Outputs</h2>
+<p>Angular components commonly communicate through inputs and
+outputs.</p>
+<p>However, the existence of standard Angular input/output mechanisms
+does not establish that NDE exposes particular values to custom
+components.</p>
+<h3 id="important-distinction">Important Distinction</h3>
+<p>There are two separate questions:</p>
+<ol type="1">
+<li>Can a custom Angular component define its own inputs and
+outputs?</li>
+<li>Does the NDE customization framework provide particular inputs or
+consume particular outputs?</li>
+</ol>
+<p>The first is a standard Angular capability.</p>
+<p>The second depends on the NDE customization API.</p>
+<p>The supplied presentations do not define a complete input/output
+contract.</p>
+<h3 id="recommendation-1">Recommendation</h3>
+<p>Do not invent properties such as:</p>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>@<span class="fu">Input</span>() record<span class="op">:</span> <span class="dt">any</span><span class="op">;</span></span></code></pre></div>
+<p>and assume NDE will automatically populate them.</p>
+<p>Only use inputs, outputs, and state selectors that are documented or
+verified for the relevant extension point.</p>
+<hr />
+<h2 id="customizing-search-results">12. Customizing Search Results</h2>
+<p>The June 2025 presentation identifies a demonstration involving
+customization of the brief results page with an external link.</p>
+<p>This establishes the demonstration scenario, but the slides do not
+provide the complete implementation.</p>
+<h3 id="example-requirement">Example Requirement</h3>
+<p>A library may want to display an additional external resource link
+near search results.</p>
+<h3 id="implementation-considerations">Implementation
+Considerations</h3>
+<p>Before implementing:</p>
+<ol type="1">
+<li>Identify the relevant brief-results extension point.</li>
+<li>Verify the supported selector.</li>
+<li>Determine whether insertion or replacement is appropriate.</li>
+<li>Identify the data required to construct the external link.</li>
+<li>Verify how that data is exposed to the custom component.</li>
+<li>Implement and test the component.</li>
+</ol>
+<h3 id="important-1">Important</h3>
+<p>This documentation intentionally does not invent a brief-results
+selector.</p>
+<p>The correct selector must be verified from supported NDE
+documentation or implementation examples.</p>
+<hr />
+<h2 id="customizing-full-record-display">13. Customizing Full Record
+Display</h2>
+<p>The June 2025 presentation also identifies a demonstration involving
+the full display details area.</p>
+<p>The presentation specifically references selector-based
+customization.</p>
+<h3 id="example-requirement-1">Example Requirement</h3>
+<p>A library may want to add supplementary information to the full
+record display.</p>
+<h3 id="implementation-considerations-1">Implementation
+Considerations</h3>
+<p>The developer should determine:</p>
+<ul>
+<li>Which full-display component is involved</li>
+<li>Whether it exposes a customization hook</li>
+<li>Which selector identifies the extension point</li>
+<li>Whether the customization should be inserted or replace existing
+content</li>
+<li>How the custom component obtains the relevant record data</li>
+</ul>
+<h3 id="important-2">Important</h3>
+<p>The presentations do not provide a complete verified selector catalog
+for full record display.</p>
+<p>Do not assume that arbitrary full-display Angular components support
+customization.</p>
+<hr />
+<h2 id="choosing-between-insertion-and-replacement">14. Choosing Between
+Insertion and Replacement</h2>
+<p>The placement mechanism should be selected according to the
+requirement.</p>
+<h3 id="use-before-or-after-when">Use Before or After When</h3>
+<ul>
+<li>Adding supplementary information</li>
+<li>Adding external links</li>
+<li>Adding contextual guidance</li>
+<li>Preserving the original component’s behavior</li>
+</ul>
+<h3 id="use-top-or-bottom-when">Use Top or Bottom When</h3>
+<ul>
+<li>The supported extension point allows internal insertion</li>
+<li>Content must appear inside the original component</li>
+<li>Existing component behavior should remain available</li>
+</ul>
+<h3 id="use-replacement-when">Use Replacement When</h3>
+<ul>
+<li>The requirement cannot be satisfied through insertion</li>
+<li>The extension point explicitly supports replacement</li>
+<li>The replacement component can provide all required behavior</li>
+<li>The additional maintenance burden is acceptable</li>
+</ul>
+<h3 id="recommended-principle">Recommended Principle</h3>
+<p>Use the least invasive supported customization.</p>
+<p>This reduces the risk of unintentionally removing existing
+functionality.</p>
+<hr />
+<h2 id="testing-custom-components">15. Testing Custom Components</h2>
+<p>After implementing a custom component, validate it in the target NDE
+environment.</p>
+<h3 id="build-verification">15.1 Build Verification</h3>
+<p>Run:</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span></code></pre></div>
+<p>Confirm that the build succeeds.</p>
+<p>Inspect the generated customization package under:</p>
+<pre class="text"><code>dist/</code></pre>
+<h3 id="local-testing">15.2 Local Testing</h3>
+<p>The June 2025 presentation identifies:</p>
+<ul>
+<li><code>useLocalCustomPackage</code> testing</li>
+<li>Proxy-based testing</li>
+</ul>
+<p>The exact setup is version-dependent.</p>
+<p>Follow the matching Custom Module repository instructions.</p>
+<h3 id="runtime-verification">15.3 Runtime Verification</h3>
+<p>Verify:</p>
+<ul>
+<li>The customization module loads.</li>
+<li>The custom component initializes.</li>
+<li>The expected selector is recognized.</li>
+<li>The component appears in the intended location.</li>
+<li>The selected placement mode behaves correctly.</li>
+<li>The original component remains available when insertion is
+used.</li>
+<li>Replacement behaves as expected when selected.</li>
+</ul>
+<h3 id="browser-inspection">15.4 Browser Inspection</h3>
+<p>Use browser developer tools to inspect:</p>
+<ul>
+<li>Console errors</li>
+<li>Failed network requests</li>
+<li>Missing JavaScript bundles</li>
+<li>Component rendering</li>
+<li>CSS conflicts</li>
+<li>Runtime exceptions</li>
+</ul>
+<h3 id="functional-testing">15.5 Functional Testing</h3>
+<p>Test:</p>
+<ul>
+<li>Search results</li>
+<li>Full record display</li>
+<li>Navigation</li>
+<li>Responsive layouts</li>
+<li>Keyboard interaction</li>
+<li>Screen-reader behavior</li>
+<li>Relevant language settings</li>
+</ul>
+<p>A successful build alone is not sufficient evidence that the
+customization works.</p>
+<hr />
+<h2 id="troubleshooting-component-mapping">16. Troubleshooting Component
+Mapping</h2>
+<h3 id="custom-component-does-not-appear">Custom Component Does Not
+Appear</h3>
+<p>Possible causes:</p>
+<ul>
+<li>Unsupported extension point</li>
+<li>Incorrect selector</li>
+<li>Missing component registration</li>
+<li>Incorrect mapping</li>
+<li>Customization package not loaded</li>
+<li>Runtime JavaScript error</li>
+</ul>
+<p>Recommended checks:</p>
+<ol type="1">
+<li>Confirm that the target extension point is supported.</li>
+<li>Verify the exact selector.</li>
+<li>Inspect <code>customComponentMappings.ts</code>.</li>
+<li>Confirm that the component class is available.</li>
+<li>Verify that the correct package was built.</li>
+<li>Inspect browser console and network activity.</li>
+</ol>
+<h3 id="component-appears-in-the-wrong-location">Component Appears in
+the Wrong Location</h3>
+<p>Possible causes:</p>
+<ul>
+<li>Incorrect placement suffix</li>
+<li>Incorrect mapping selector</li>
+<li>Unsupported placement mode</li>
+<li>Unexpected component layout</li>
+</ul>
+<p>Check whether the intended suffix is supported by the deployed NDE
+version.</p>
+<h3 id="replacement-removes-important-functionality">Replacement Removes
+Important Functionality</h3>
+<p>This may be expected when replacing the original component.</p>
+<p>Review whether the customization should instead use:</p>
+<ul>
+<li><code>-before</code></li>
+<li><code>-after</code></li>
+<li><code>-top</code></li>
+<li><code>-bottom</code></li>
+</ul>
+<p>If replacement is necessary, identify and implement the required
+functionality explicitly.</p>
+<h3 id="component-builds-but-fails-at-runtime">Component Builds but
+Fails at Runtime</h3>
+<p>Possible causes:</p>
+<ul>
+<li>Angular dependency incompatibility</li>
+<li>Missing runtime dependency</li>
+<li>Invalid component integration</li>
+<li>Unsupported application API</li>
+<li>Incorrect package configuration</li>
+</ul>
+<p>Collect browser console errors and the relevant build information
+before troubleshooting further.</p>
+<h3 id="data-is-missing">Data Is Missing</h3>
+<p>Do not assume that NDE automatically passes record or search data to
+custom components.</p>
+<p>Verify the supported data-access mechanism for the extension
+point.</p>
+<hr />
+<h2 id="unsupported-customization-requests">17. Unsupported
+Customization Requests</h2>
+<p>Not every requested customization can be implemented through the
+current extension framework.</p>
+<p>If a supported selector cannot be identified, classify the request
+before proceeding.</p>
+<h3 id="supported-customization">Supported Customization</h3>
+<p>A documented extension point exists and supports the required
+behavior.</p>
+<p>Proceed with implementation.</p>
+<h3 id="supported-with-workaround">Supported with Workaround</h3>
+<p>The exact requested extension point is unavailable, but another
+documented mechanism satisfies the requirement.</p>
+<p>Use the supported alternative.</p>
+<h3 id="known-limitation">Known Limitation</h3>
+<p>The requested behavior is not supported by the available
+customization mechanisms.</p>
+<p>Explain the limitation.</p>
+<h3 id="known-bug">Known Bug</h3>
+<p>The customization is documented as supported but does not behave
+correctly in the relevant environment.</p>
+<p>Collect evidence and investigate the issue.</p>
+<h3 id="enhancement-request">Enhancement Request</h3>
+<p>The requirement needs a new extension point or additional
+customization capability.</p>
+<p>Document the requirement and request product enhancement.</p>
+<h3 id="requires-support-case">Requires Support Case</h3>
+<p>The expected behavior is unclear or a documented capability appears
+to be malfunctioning.</p>
+<p>Collect:</p>
+<ul>
+<li>NDE version</li>
+<li>Institution and view</li>
+<li>Custom Module version</li>
+<li>Selector</li>
+<li>Component mapping</li>
+<li>Reproduction steps</li>
+<li>Browser console errors</li>
+<li>Expected and actual behavior</li>
+</ul>
+<p>Do not claim that a customization is supported merely because a
+similarly named Angular component exists.</p>
+<hr />
+<h2 id="component-development-checklist">18. Component Development
+Checklist</h2>
+<p>Before implementing:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />The requirement is clearly
+defined.</label></li>
+<li><label><input type="checkbox" />Standard configuration has been
+considered.</label></li>
+<li><label><input type="checkbox" />The target NDE component is
+identified.</label></li>
+<li><label><input type="checkbox" />A supported extension point has been
+verified.</label></li>
+<li><label><input type="checkbox" />The exact selector is
+known.</label></li>
+<li><label><input type="checkbox" />The placement mechanism is
+supported.</label></li>
+<li><label><input type="checkbox" />The required application data is
+available through a verified mechanism.</label></li>
+</ul>
+<p>During implementation:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />The component follows the target
+project’s Angular conventions.</label></li>
+<li><label><input type="checkbox" />The component class is correctly
+registered.</label></li>
+<li><label><input type="checkbox" />The mapping references the correct
+component.</label></li>
+<li><label><input type="checkbox" />The mapping uses the correct NDE
+selector.</label></li>
+<li><label><input type="checkbox" />The implementation avoids
+undocumented internal dependencies.</label></li>
+<li><label><input type="checkbox" />Accessibility requirements are
+considered.</label></li>
+</ul>
+<p>Before deployment:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />The project builds
+successfully.</label></li>
+<li><label><input type="checkbox" />The customization package is
+generated.</label></li>
+<li><label><input type="checkbox" />The custom component loads in
+NDE.</label></li>
+<li><label><input type="checkbox" />Placement behavior is
+verified.</label></li>
+<li><label><input type="checkbox" />Required interactions
+work.</label></li>
+<li><label><input type="checkbox" />Browser console errors are
+reviewed.</label></li>
+<li><label><input type="checkbox" />Responsive behavior is
+tested.</label></li>
+<li><label><input type="checkbox" />Upgrade considerations are
+documented.</label></li>
+</ul>
+<hr />
+<h2 id="references">19. References</h2>
+<h3 id="nde-customization-concept-june-2025">NDE Customization Concept,
+June 2025</h3>
+<p>Primary source for:</p>
+<ul>
+<li><code>BaseCustomDirective</code></li>
+<li>Angular component generation</li>
+<li><code>NdeRecommendationsCustomComponent</code></li>
+<li><code>customComponentMappings.ts</code></li>
+<li><code>selectorComponentMap</code></li>
+<li><code>nde-recommendations</code></li>
+<li>Component placement suffixes</li>
+<li>NgRx state access</li>
+<li>Local testing approaches</li>
+</ul>
+<p>Relevant slides: 11–14, 18–20.</p>
+<h3 id="nde-customization-concept-august-12-2024">NDE Customization
+Concept, August 12, 2024</h3>
+<p>Historical source for:</p>
+<ul>
+<li>Module-based component generation</li>
+<li><code>Custom1-module.modules.ts</code></li>
+<li>Earlier selector syntax</li>
+<li>Before/after/replacement placement</li>
+</ul>
+<p>Relevant slides: 11–14.</p>
+<h3 id="nde-customization-best-practices-2025">NDE Customization Best
+Practices, 2025</h3>
+<p>Supporting source for:</p>
+<ul>
+<li>Advanced customization requirements</li>
+<li>Angular development</li>
+<li>Customization package structure</li>
+<li>Dynamic component loading</li>
+</ul>
+<p>Relevant slides: 3, 5–6.</p>
+<h3 id="development-repository">Development Repository</h3>
+<p><a href="https://github.com/ExLibrisGroup/customModule">Ex Libris NDE
+Custom Module</a></p>
+<h3 id="related-documentation">Related Documentation</h3>
+<ul>
+<li><a href="architecture.md">Architecture</a></li>
+<li><a href="setup.md">Development Setup</a></li>
+<li>testing.md</li>
+<li>troubleshooting.md</li>
+<li>best-practices.md</li>
+</ul>
+</body>
+</html>

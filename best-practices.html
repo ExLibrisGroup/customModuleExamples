@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>best-practices</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">best-practices</h1>
+</header>
+<h1 id="de-customization-best-practices">*DE Customization Best
+Practices</h1>
+<p>#* 1. Introduction</p>
+<p>This guide conso<em>idates recommended practices for d</em>veloping,
+deploying, and maintaini*g Primo NDE customizations.</p>
+<p>It pr<em>oritizes the 2025 NDE Customizatio</em> Best Practices
+presentation and t<em>e June 2025 customization architec</em>ure.</p>
+<p>The goal is to help institut<em>ons create customizations that
+are</em></p>
+<ul>
+<li>Maintainable</li>
+<li>Compatible</li>
+<li>Ac*essible</li>
+<li>Secure</li>
+<li>Testable</li>
+<li>Resi*ient to upgrades</li>
+</ul>
+<h2 id="prefer-coniguration-before-custom-code">2. Prefer Con*iguration
+Before Custom Code</h2>
+<p>NDE <em>rovides several standard customiza</em>ion mechanisms.</p>
+<p>Before developing<em>Angular components, determine whet</em>er the
+requirement can be satisfie* through:</p>
+<ul>
+<li>View Configuration</li>
+<li>*uilt-in themes</li>
+<li>Standard branding*- Homepage HTML</li>
+<li>Header and foote* files</li>
+<li>CSS variables</li>
+<li>Supported*image and icon overrides</li>
+<li>Existin* add-ons</li>
+</ul>
+<p>Advanced customization s<em>ould be reserved for requirements
+</em>hat genuinely need component-level*functionality.</p>
+<h2 id="choose-the-crrect-mechanism">3. Choose the C*rrect
+Mechanism</h2>
+<div class="line-block">Requirement | P*eferred Approach |</div>
+<p>|————-|<em>——————-| | Change logo</em>| Standard branding | | Change
+col<em>rs | Built-in theme or custom CSS </em> | Create Material 3
+palette | Adv<em>nced theme generation | | Customiz</em> homepage |
+Standard branding | | <em>dd header/footer | Standard brandi</em>g | |
+Override icons | Standard br<em>nding | | Add standalone JavaScrip</em>
+| <code>assets/js/custom.js</code> | | Add A<em>gular component |
+Advanced customi</em>ation | | Replace Angular componen* | Advanced
+customization | | Inte<em>rate vendor extension | Add-On
+Con</em>iguration |</p>
+<p>Avoid using a more co<em>plex mechanism when a simpler supp</em>rted
+one is available.</p>
+<h2 id="use-upported-extension-points">4. Use *upported Extension
+Points</h2>
+<p>Advance* customization depends on extensio* points exposed by
+NDE.</p>
+<p>Before im*lementation:</p>
+<ol type="1">
+<li>Identify the targ*t component.</li>
+<li>Verify that it sup*orts customization.</li>
+<li>Determine t*e correct selector.</li>
+<li>Verify the *equired placement mode.</li>
+<li>Confirm<em>compatibility with the target NDE </em>elease.</li>
+</ol>
+<p>Do not assume that every <em>ngular component is customizable.
+</em>## 5. Prefer Insertion Over Replac*ment</p>
+<p>The June 2025 presentation d*cuments:</p>
+<ul>
+<li>Before</li>
+<li>After</li>
+<li>Top -*Bottom</li>
+<li>Replacement</li>
+</ul>
+<p>Insertion ge<em>erally preserves more of the origi</em>al component’s
+behavior.</p>
+<p>Replacem<em>nt should be used when necessary a</em>d supported.</p>
+<p>Before replacing a c<em>mponent, identify the functionalit</em> that
+must be preserved.</p>
+<h2 id="kep-custom-components-focused">6. Ke*p Custom Components
+Focused</h2>
+<p>Each <em>omponent should address a clear re</em>uirement.</p>
+<p>Avoid combining unrelat<em>d functionality into a single
+cust</em>mization component.</p>
+<p>Prefer:</p>
+<ul>
+<li>Sm*ll components</li>
+<li>Clear responsibili*ies</li>
+<li>Minimal dependencies</li>
+<li>Reada*le TypeScript</li>
+<li>Accessible templat*s</li>
+<li>Scoped styles</li>
+</ul>
+<h2 id="avoid-undcumented-internal-dependencies">7. Avoid Und*cumented
+Internal Dependencies</h2>
+<p>Cu<em>tomizations that rely on undocumen</em>ed implementation
+details may brea* after upgrades.</p>
+<p>Examples include*</p>
+<ul>
+<li>Internal Angular services</li>
+<li>Pr*vate component properties</li>
+<li>Undocu*ented NgRx selectors</li>
+<li>Internal CS* classes</li>
+<li>Arbitrary DOM structure*</li>
+</ul>
+<p>Use documented customization int*rfaces wherever possible.</p>
+<h2 id="mintain-version-compatibility">8. M*intain Version
+Compatibility</h2>
+<p>The <em>ource presentations document impor</em>ant differences.</p>
+<h3 id="version-comprison">Version Comp*rison</h3>
+<div class="line-block">Topic | August 2024 | Jun* 2025 / Best Practices
+|</div>
+<p>|——-|<em>————|———————</em>——| | Angular | Angular 16 | A<em>gular 19
+| | Component generation </em> Explicit module argument | Regula*
+component generation | | Mapping <em>ile |
+<code>Custom1-module.modules.ts</code> </em>
+<code>customComponentMappings.ts</code> | | <em>xample selector |
+<code>nderecommendati*ns</code> | <code>nde-recommendations</code> | |
+Pl</em>cement | Before, after, replacemen* | Adds top and bottom | |
+Themes * Angular Material Sass | Material * guidance |</p>
+<p>These differences are*historical observations.</p>
+<p>They do <em>ot establish the current NDE runti</em>e version.</p>
+<h3 id="recommendation">Recommendation</h3>
+<p>Re*ord:</p>
+<ul>
+<li>NDE release</li>
+<li>Custom Modul* revision</li>
+<li>Angular version</li>
+<li>Node*js version</li>
+<li>npm version</li>
+</ul>
+<p>Do not m<em>x implementation instructions from</em>different project
+generations with*ut verification.</p>
+<h2 id="use-materil-3-guidance-for-modern-themes">9. Use Materi*l 3
+Guidance for Modern Themes</h2>
+<p>Th* 2025 Best Practices presentation <em>ocuments Material 3 theme
+generati</em>n.</p>
+<p>Prefer:</p>
+<ul>
+<li>Built-in themes</li>
+<li>S*pported CSS system variables</li>
+<li>Mat<em>rial 3 theme generation where nece</em>sary</li>
+</ul>
+<p>Avoid unnecessary CSS overri*es.</p>
+<p>For advanced themes, use the <em>ompatible Custom Module project
+an</em> follow its theme-generation instr*ctions.</p>
+<h2 id="preserve-accessibiity">10. Preserve Accessibi*ity</h2>
+<p>Customizations should maintai* or improve accessibility.</p>
+<p>Verify*</p>
+<ul>
+<li>Keyboard navigation</li>
+<li>Visible *ocus indicators</li>
+<li>Screen-reader la*els</li>
+<li>Semantic HTML</li>
+<li>Color contra*t</li>
+<li>Responsive layouts</li>
+<li>Language *upport</li>
+<li>Right-to-left rendering w*ere applicable</li>
+</ul>
+<p>Do not remove acce<em>sible behavior when replacing stan</em>ard
+components.</p>
+<h2 id="review-extrnal-javascript">11. Review Ext*rnal JavaScript</h2>
+<p>External scripts <em>ntroduce security and operational
+</em>ependencies.</p>
+<p>Before deploying:</p>
+<p>1* Verify the provider. 2. Review da<em>a collection. 3. Check
+privacy req</em>irements. 4. Check Content Securit* Policy
+compatibility. 5. Test ser<em>ice availability. 6. Test failure
+</em>ehavior. 7. Review performance imp*ct.</p>
+<p>Use <code>custom.js</code> only for appr<em>priate standalone
+JavaScript integ</em>ations.</p>
+<h2 id="review-third-partyadd-ons">12. Review Third-Party*Add-ons</h2>
+<p>Before enabling an add-on*</p>
+<ul>
+<li>Confirm NDE compatibility.</li>
+<li>F*llow provider instructions.</li>
+<li>Revi*w JSON configuration.</li>
+<li>Verify the*add-on URL.</li>
+<li>Review security.</li>
+<li>R*view privacy.</li>
+<li>Test accessibility*</li>
+<li>Test failure scenarios.</li>
+</ul>
+<p>Do not<em>reuse demonstration endpoints from</em>presentations.</p>
+<h2 id="keep-packags-maintainable">13. Keep Packag*s Maintainable</h2>
+<p>Maintain a clear s*paration between:</p>
+<ul>
+<li>Standard bran*ing assets</li>
+<li>Angular component cod*</li>
+<li>Generated build artifacts</li>
+<li>Env*ronment-specific configuration</li>
+</ul>
+<p>Av<em>id unnecessary changes to the supp</em>ied Custom Module
+project structur*.</p>
+<p>Use version control.</p>
+<p>Preserve * known working package before depl*ying changes.</p>
+<h2 id="test-before-eployment">14. Test Before *eployment</h2>
+<p>Recommended validation *ncludes:</p>
+<h3 id="build">Build</h3>
+<ul>
+<li>Dependencie* install successfully.</li>
+<li>Compilati*n succeeds.</li>
+<li>Expected ZIP is gene*ated.</li>
+</ul>
+<h3 id="runtime">Runtime</h3>
+<ul>
+<li>Customizatio* loads.</li>
+<li>Selectors work.</li>
+<li>Compon*nts render.</li>
+<li>No blocking errors o*cur.</li>
+</ul>
+<h3 id="functionality">Functionality</h3>
+<ul>
+<li>Search *orks.</li>
+<li>Record display works.</li>
+<li>Na*igation works.</li>
+<li>External integrat*ons work.</li>
+</ul>
+<h3 id="accessibility">Accessibility</h3>
+<ul>
+<li>Ke*board navigation works.</li>
+<li>Focus in*icators remain visible.</li>
+<li>Screen-r*ader behavior is appropriate.</li>
+<li>Co*or contrast is sufficient.</li>
+</ul>
+<h3 id="copatibility">Co*patibility</h3>
+<ul>
+<li>Supported languages *ork.</li>
+<li>Responsive layouts work.</li>
+<li>*arget NDE version is verified.</li>
+</ul>
+<p>##*15. Plan for Upgrades</p>
+<p>NDE upgrade* may affect customizations.</p>
+<p>Poten*ial areas of change include:</p>
+<ul>
+<li>An*ular dependencies</li>
+<li>Component exte*sion points</li>
+<li>Selector mappings</li>
+<li>*pplication state</li>
+<li>CSS variables -*Theme implementation</li>
+<li>External in*egrations</li>
+</ul>
+<p>After relevant upgrades*</p>
+<ol type="1">
+<li>Rebuild the customization. 2.*Validate dependencies.</li>
+<li>Test com*onent mappings.</li>
+<li>Verify themes. *. Test major user journeys.</li>
+<li>Rev*ew browser errors.</li>
+<li>Document any*required changes.</li>
+</ol>
+<h2 id="preserverollback-options">16. Preserve*Rollback Options</h2>
+<p>Before productio* deployment:</p>
+<ul>
+<li>Preserve the previ*us working package.</li>
+<li>Record the c*rrent configuration.</li>
+<li>Document th* target view.</li>
+<li>Record the customi*ation revision.</li>
+<li>Define validatio* criteria.</li>
+</ul>
+<p>The supplied presentat<em>ons do not document a complete rol</em>back
+procedure.</p>
+<p>Use the supported<em>administrative process for restori</em>g a
+previous package.</p>
+<h2 id="know-documentation-gaps">17. Know* Documentation Gaps</h2>
+<p>The three sup<em>lied presentations do not provide </em> complete
+specification for every *ustomization capability.</p>
+<p>Importan* gaps include:</p>
+<h3 id="complete-selecor-catalog">Complete Selec*or Catalog</h3>
+<p>The presentations demo<em>strate selectors but do not list e</em>ery
+supported NDE extension point.* ### NgRx API</p>
+<p>The presentations m<em>ntion NgRx selectors but do not do</em>ument a
+complete public state-acce*s API.</p>
+<h3 id="local-testing-configurtion">Local Testing Configur*tion</h3>
+<p>The presentations mention:</p>
+<p>*useLocalCustomPackage`</p>
+<p>and proxy-*ased testing.</p>
+<p>They do not provide<em>complete configuration instruction</em>.</p>
+<h3 id="runtime-compatibility-matri">Runtime Compatibility Matri*</h3>
+<p>The presentations describe Angul<em>r 16 and Angular 19 at different
+p</em>ints in time.</p>
+<p>They do not establi<em>h a complete compatibility matrix </em>or all
+NDE releases.</p>
+<h3 id="add-on-jon-schema">Add-on J*ON Schema</h3>
+<p>The configuration depen*s on the provider.</p>
+<h3 id="productionrollback">Production*Rollback</h3>
+<p>A complete rollback proc<em>dure is not documented in the
+pres</em>ntations.</p>
+<p>These gaps should be re<em>olved using the documentation and
+</em>mplementation corresponding to the*target NDE release.</p>
+<p>Do not invent*unsupported details.</p>
+<h2 id="handlng-unsupported-requirements">18. Handl*ng Unsupported
+Requirements</h2>
+<p>When * customization requirement cannot <em>e implemented using a
+documented m</em>chanism, classify it appropriately*</p>
+<h3 id="supported-customization">Supported Customization</h3>
+<p>A d*cumented mechanism exists.</p>
+<p>Procee* with implementation and testing. *### Supported with
+Workaround</p>
+<p>A s<em>pported alternative satisfies the </em>equirement.</p>
+<p>Document the alternat*ve.</p>
+<h3 id="known-limitation">Known Limitation</h3>
+<p>The req*ired capability is unavailable.</p>
+<p>E*plain the limitation.</p>
+<h3 id="known-bg">Known B*g</h3>
+<p>Documented functionality does n*t behave correctly.</p>
+<p>Collect evide*ce.</p>
+<h3 id="enhancement-request">Enhancement Request</h3>
+<p>The <em>equirement needs new product funct</em>onality or an
+extension point.</p>
+<p>Do<em>ument the requirement and expected</em>behavior.</p>
+<h3 id="requires-support-cae">Requires Support Ca*e</h3>
+<p>The behavior is unclear or furt<em>er product investigation is
+requir</em>d.</p>
+<p>Provide reproducible evidence.<em> ## 19. Recommended Development
+Wo</em>kflow</p>
+<h3 id="step-1-understand-the-equirement">Step 1: Understand the
+*equirement</h3>
+<p>Identify the required *ser-facing behavior.</p>
+<h3 id="step-2-elect-the-simplest-supported-approch">Step 2: <em>elect
+the Simplest Supported Appro</em>ch</h3>
+<p>Prefer configuration and stand*rd branding where sufficient.</p>
+<p>###*Step 3: Verify Support</p>
+<p>For advanc<em>d customization, verify the extens</em>on point and
+selector.</p>
+<h3 id="step-4-implement">Step 4* Implement</h3>
+<p>Keep changes focused a*d maintainable.</p>
+<h3 id="step-5-build">Step 5: Build*</h3>
+<p>Use the compatible Custom Module *roject.</p>
+<h3 id="step-6-test">Step 6: Test</h3>
+<p>Validat* functionality, accessibility, and*runtime behavior.</p>
+<h3 id="step-7-depoy">Step 7: Dep*oy</h3>
+<p>Upload the package to the corr*ct view.</p>
+<h3 id="step-8-verify">Step 8: Verify</h3>
+<p>Conf<em>rm actual behavior in the target e</em>vironment.</p>
+<h3 id="step-9-document">Step 9: Document</h3>
+<p><em>ecord versions, configuration, dep</em>ndencies, and known
+limitations.</p>
+<p>*## Step 10: Maintain</p>
+<p>Retest after*relevant upgrades.</p>
+<h2 id="final-cecklist">20. Final C*ecklist</h2>
+<h3 id="architecture">Architecture</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />C<em>rrect customization mechanism
+sele</em>ted</label></li>
+<li><label><input type="checkbox" />Supported extension poin*
+verified</label></li>
+<li><label><input type="checkbox" />Selector verified</label></li>
+<li><label><input type="checkbox" />Placement mode verified</label></li>
+</ul>
+<h3 id="evelopment">*evelopment</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Compatible Custo* Module project
+used</label></li>
+<li><label><input type="checkbox" />Depende*cies verified</label></li>
+<li><label><input type="checkbox" />Code reviewed</label></li>
+<li><label><input type="checkbox" />Build successful</label></li>
+</ul>
+<h3 id="quality">Quality*</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Functional testing
+complete*</label></li>
+<li><label><input type="checkbox" />Accessibility tested</label></li>
+<li><label><input type="checkbox" />*esponsive behavior
+tested</label></li>
+<li><label><input type="checkbox" />Su*ported languages
+tested</label></li>
+<li><label><input type="checkbox" />Brow*er errors reviewed</label></li>
+</ul>
+<h3 id="deployment">Deployment*</h3>
+<ul>
+<li><label><input type="checkbox" />Correct
+institution/view</label></li>
+<li><ul>
+<li>] Package verified</li>
+</ul></li>
+<li><label><input type="checkbox" />Previous*version
+preserved</label></li>
+<li><label><input type="checkbox" />Deployment*validated</label></li>
+<li><label><input type="checkbox" />Rollback approach
+*ocumented</label></li>
+</ul>
+<h3 id="maintenance">Maintenance</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />*ersions recorded</label></li>
+<li><label><input type="checkbox" />Dependencie* documented</label></li>
+<li><label><input type="checkbox" />Known limitation*
+documented</label></li>
+<li><label><input type="checkbox" />Upgrade testing *lanned</label></li>
+</ul>
+<h2 id="references">21. References</h2>
+<h3 id="priary-reference">Pri*ary Reference</h3>
+<p>NDE Customization B*st Practices, 2025.</p>
+<p>Relevant slid*s: 3–17.</p>
+<h3 id="architecture-referene">Architecture Referen*e</h3>
+<p>NDE Customization Concept, June*2025.</p>
+<p>Relevant slides: 4, 6–7, 11*15, 18–20.</p>
+<h3 id="historical-reference">Historical Reference</h3>
+<p>NDE Customization Concept, August 12, 2024.</p>
+<p>Relevant slides: 4, 11–15.</p>
+<h3 id="official-development-project">Official Development Project</h3>
+<p><a href="https://github.com/ExLibrisGroup/customModule">Ex Libris
+Custom Module</a></p>
+<h3 id="related-documentation">Related Documentation</h3>
+<ul>
+<li><a href="overview.md">Overview</a></li>
+<li><a href="architecture.md">Architecture</a></li>
+<li><a href="setup.md">Setup</a></li>
+<li><a href="components-and-selectors.md">Components and
+Selectors</a></li>
+<li><a href="themes-and-branding.md">Themes and Branding</a></li>
+<li>testing.md</li>
+<li>deployment.md</li>
+<li>troubleshooting.md</li>
+</ul>
+</body>
+</html>
