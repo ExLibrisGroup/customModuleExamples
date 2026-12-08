@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>setup</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">setup</h1>
+</header>
+<h1 id="nde-customization-development-setup">NDE Customization
+Development Setup</h1>
+<h2 id="introduction">1. Introduction</h2>
+<p>This guide explains how to prepare a development environment for
+advanced Primo Next Discovery Experience (NDE) customization.</p>
+<p>Advanced customization allows developers to create Angular components
+that extend or replace supported NDE interface components.</p>
+<p>The development workflow uses the NDE Custom Module project,
+maintained in the Ex Libris GitHub repository.</p>
+<p>The general process is:</p>
+<ol type="1">
+<li>Install the required development tools.</li>
+<li>Download or clone the Custom Module project.</li>
+<li>Install project dependencies.</li>
+<li>Configure institution and view identifiers.</li>
+<li>Build the customization package.</li>
+<li>Test the customization locally.</li>
+<li>Upload the package to the target NDE view.</li>
+</ol>
+<p>This guide focuses on preparing the environment. Component
+implementation is covered in <a
+href="components-and-selectors.md">Components and Selectors</a>.</p>
+<hr />
+<h2 id="prerequisites">2. Prerequisites</h2>
+<p>Advanced NDE customization requires familiarity with:</p>
+<ul>
+<li>TypeScript</li>
+<li>Angular</li>
+<li>HTML</li>
+<li>CSS/SCSS</li>
+<li>JavaScript</li>
+<li>npm</li>
+</ul>
+<p>Developers should understand basic Angular component development
+before implementing complex customizations.</p>
+<h3 id="required-development-tools">2.1 Required Development Tools</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td>Download and maintain the customization project</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>JavaScript runtime and build environment</td>
+</tr>
+<tr>
+<td>npm</td>
+<td>Install dependencies and execute build scripts</td>
+</tr>
+<tr>
+<td>Angular CLI</td>
+<td>Generate and manage Angular components</td>
+</tr>
+<tr>
+<td>Visual Studio Code</td>
+<td>Recommended development editor</td>
+</tr>
+<tr>
+<td>Browser Developer Tools</td>
+<td>Inspect and debug customizations</td>
+</tr>
+</tbody>
+</table>
+<h3 id="important-version-compatibility">Important: Version
+Compatibility</h3>
+<p>The source presentations describe different Angular versions:</p>
+<table>
+<thead>
+<tr>
+<th>Presentation</th>
+<th>Angular Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>August 2024</td>
+<td>Angular 16</td>
+</tr>
+<tr>
+<td>June 2025</td>
+<td>Angular 19</td>
+</tr>
+</tbody>
+</table>
+<p>These are historical references.</p>
+<p>The currently required Angular, Node.js, and npm versions must be
+verified against the Custom Module repository version used for
+development.</p>
+<p>Do not assume that installing the latest Node.js or Angular CLI
+version will produce a compatible environment.</p>
+<p>Use the project’s package configuration and documented
+prerequisites.</p>
+<hr />
+<h2 id="installing-development-tools">3. Installing Development
+Tools</h2>
+<p>The following commands demonstrate how to verify that the necessary
+tools are available.</p>
+<h3 id="git">3.1 Git</h3>
+<p>Install Git using the appropriate package manager or installer for
+your operating system.</p>
+<p>Official website:</p>
+<p>https://git-scm.com/</p>
+<p>Verify the installation:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span></span></code></pre></div>
+<p>The command should display the installed Git version.</p>
+<h3 id="node.js-and-npm">3.2 Node.js and npm</h3>
+<p>Download Node.js from:</p>
+<p>https://nodejs.org/</p>
+<p>Choose a version compatible with the target Custom Module
+project.</p>
+<p>Verify Node.js:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--version</span></span></code></pre></div>
+<p>Verify npm:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> <span class="at">--version</span></span></code></pre></div>
+<p>Both commands should return version information.</p>
+<h3 id="angular-cli">3.3 Angular CLI</h3>
+<p>Angular CLI provides commands for generating components and working
+with Angular projects.</p>
+<p>The CLI version must be compatible with the project’s Angular
+dependencies.</p>
+<p>Before installing a global CLI version, inspect the Custom Module
+project’s <code>package.json</code>.</p>
+<p>If Angular CLI is installed locally, it can generally be invoked
+through <code>npx</code>.</p>
+<p>For example:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> ng version</span></code></pre></div>
+<p>Run this command from the project directory after installing
+dependencies.</p>
+<p>Avoid installing an arbitrary global Angular CLI version.</p>
+<h3 id="visual-studio-code">3.4 Visual Studio Code</h3>
+<p>Visual Studio Code is a recommended editor for Angular
+development.</p>
+<p>Download:</p>
+<p>https://code.visualstudio.com/</p>
+<p>Useful capabilities include:</p>
+<ul>
+<li>TypeScript editing</li>
+<li>Angular development</li>
+<li>Integrated terminal</li>
+<li>Git integration</li>
+<li>Debugging</li>
+<li>Code navigation</li>
+</ul>
+<hr />
+<h2 id="obtaining-the-nde-custom-module-project">4. Obtaining the NDE
+Custom Module Project</h2>
+<p>The official NDE customization project is available on GitHub.</p>
+<p>Repository:</p>
+<p>https://github.com/ExLibrisGroup/customModule</p>
+<p>There are two common ways to obtain the project.</p>
+<h3 id="option-a-clone-using-git">Option A: Clone Using Git</h3>
+<p>Open a terminal and run:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ExLibrisGroup/customModule.git</span></code></pre></div>
+<p>Enter the project directory:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> customModule</span></code></pre></div>
+<p>Cloning is recommended when developers intend to maintain changes
+through Git.</p>
+<h3 id="option-b-download-the-zip">Option B: Download the ZIP</h3>
+<p>Download the project:</p>
+<p>https://github.com/ExLibrisGroup/customModule/archive/refs/heads/main.zip</p>
+<p>Extract the archive into a local development directory.</p>
+<p>Open the extracted project in Visual Studio Code.</p>
+<p>The June 2025 presentation explicitly documents this ZIP-based setup
+approach.</p>
+<h3 id="choosing-a-repository-version">Choosing a Repository
+Version</h3>
+<p>The repository’s default branch may evolve.</p>
+<p>For reproducible development:</p>
+<ol type="1">
+<li>Identify the Custom Module version compatible with the target NDE
+release.</li>
+<li>Use the corresponding branch, tag, or commit.</li>
+<li>Record the selected revision.</li>
+<li>Avoid upgrading dependencies without verifying compatibility.</li>
+</ol>
+<p>The supplied presentations do not define a complete
+NDE-to-Custom-Module compatibility matrix.</p>
+<hr />
+<h2 id="opening-the-project">5. Opening the Project</h2>
+<p>Open the Custom Module project in Visual Studio Code.</p>
+<p>From the project directory:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> .</span></code></pre></div>
+<p>Alternatively, use:</p>
+<p>File &gt; Open Folder</p>
+<p>Select the project directory.</p>
+<h3 id="initial-project-inspection">Initial Project Inspection</h3>
+<p>Before modifying files, inspect:</p>
+<ul>
+<li><code>README.md</code></li>
+<li><code>package.json</code></li>
+<li><code>package-lock.json</code>, if present</li>
+<li><code>angular.json</code>, if present</li>
+<li><code>build-settings.env</code></li>
+<li>The existing source directory</li>
+<li>Available npm scripts</li>
+</ul>
+<p>These files help identify the project’s build requirements and
+configuration.</p>
+<h3 id="important">Important</h3>
+<p>The exact project structure may change between Custom Module
+versions.</p>
+<p>Do not assume that every file or directory mentioned in historical
+presentations exists in the current repository.</p>
+<hr />
+<h2 id="installing-dependencies">6. Installing Dependencies</h2>
+<p>From the Custom Module project directory, run:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span></code></pre></div>
+<p>This command installs the dependencies declared by the project.</p>
+<p>The June 2025 presentation explicitly documents
+<code>npm install</code> as part of the development setup.</p>
+<h3 id="dependency-installation">Dependency Installation</h3>
+<p>During installation, npm may report:</p>
+<ul>
+<li>Dependency conflicts</li>
+<li>Unsupported Node.js versions</li>
+<li>Package warnings</li>
+<li>Deprecated packages</li>
+<li>Security advisories</li>
+</ul>
+<p>Do not automatically resolve these issues by upgrading Angular or
+other major dependencies.</p>
+<p>First verify whether the installed Node.js and npm versions match the
+project requirements.</p>
+<h3 id="reproducible-installation">Reproducible Installation</h3>
+<p>For projects containing a valid, committed
+<code>package-lock.json</code>, the following command may be preferable
+for reproducible installations:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci</span></code></pre></div>
+<p>This is a general npm recommendation, not a command documented in the
+NDE presentations.</p>
+<p>Use it only when the project’s lockfile and installation instructions
+support it.</p>
+<h3 id="verification">Verification</h3>
+<p>After installation, confirm that npm completed successfully.</p>
+<p>You can inspect the installed Angular environment with:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> ng version</span></code></pre></div>
+<p>This helps identify the Angular CLI and framework versions available
+in the project.</p>
+<hr />
+<h2 id="configuring-institution-and-view">7. Configuring Institution and
+View</h2>
+<p>The June 2025 presentation identifies the following configuration
+file:</p>
+<p><code>build-settings.env</code></p>
+<p>This file contains settings used when building the customization
+package.</p>
+<h3 id="locate-the-configuration-file">7.1 Locate the Configuration
+File</h3>
+<p>Open:</p>
+<pre class="text"><code>build-settings.env</code></pre>
+<p>Inspect its existing configuration entries.</p>
+<h3 id="configure-the-target-institution">7.2 Configure the Target
+Institution</h3>
+<p>Update the institution identifier using the format required by the
+project.</p>
+<h3 id="configure-the-target-view">7.3 Configure the Target View</h3>
+<p>Update the view identifier to match the NDE view being
+customized.</p>
+<h3 id="important-1">Important</h3>
+<p>The exact environment variable names and complete file syntax are not
+provided in the supplied presentations.</p>
+<p>Therefore, this guide intentionally does not invent configuration
+keys.</p>
+<p>Use the entries supplied by the repository version you have checked
+out.</p>
+<h3 id="configuration-checklist">Configuration Checklist</h3>
+<p>Before building, verify:</p>
+<ul>
+<li>The institution identifier is correct.</li>
+<li>The view identifier is correct.</li>
+<li>The selected environment is appropriate.</li>
+<li>The configuration follows the repository’s documented format.</li>
+<li>No unrelated settings were modified.</li>
+</ul>
+<p>Incorrect institution or view settings can produce a package intended
+for the wrong target.</p>
+<hr />
+<h2 id="understanding-the-project-structure">8. Understanding the
+Project Structure</h2>
+<p>The advanced customization project contains Angular source code and
+resources used to generate an NDE customization package.</p>
+<p>The precise structure is version-dependent.</p>
+<p>The following is a conceptual representation:</p>
+<pre class="text"><code>customModule/
+├── src/
+│   └── ...
+├── build-settings.env
+├── package.json
+├── package-lock.json
+└── ...</code></pre>
+<p>This is not an authoritative directory listing.</p>
+<p>Consult the checked-out repository for the actual structure.</p>
+<h3 id="important-areas">Important Areas</h3>
+<h4 id="angular-source">Angular Source</h4>
+<p>Contains custom components and supporting TypeScript code.</p>
+<h4 id="component-mapping">Component Mapping</h4>
+<p>Associates custom Angular components with supported NDE extension
+points.</p>
+<p>The June 2025 presentation identifies:</p>
+<p><code>customComponentMappings.ts</code></p>
+<p>The August 2024 presentation uses an earlier module-based mapping
+approach.</p>
+<p>See <a href="components-and-selectors.md">Components and
+Selectors</a>.</p>
+<h4 id="styles-and-themes">Styles and Themes</h4>
+<p>Contains styles used by custom components and, where applicable,
+generated theme definitions.</p>
+<p>The 2025 Best Practices presentation describes Material 3 theme
+generation and integration through:</p>
+<p><code>_customized-theme.scss</code></p>
+<p>See <a href="themes-and-branding.md">Themes and Branding</a>.</p>
+<h4 id="static-assets">Static Assets</h4>
+<p>The customization package may include:</p>
+<pre class="text"><code>assets/
+├── css/
+├── header-footer/
+├── homepage/
+├── icons/
+├── images/
+└── js/</code></pre>
+<p>These resources support standard branding and can also be included in
+advanced customization packages.</p>
+<hr />
+<h2 id="building-the-customization-package">9. Building the
+Customization Package</h2>
+<p>Once dependencies are installed and the institution/view
+configuration is complete, build the project.</p>
+<p>Run:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span></code></pre></div>
+<p>This is the build command documented in the June 2025
+presentation.</p>
+<h3 id="expected-result">Expected Result</h3>
+<p>The presentation indicates that the build process generates a
+customization ZIP file under:</p>
+<pre class="text"><code>dist/</code></pre>
+<p>The generated package should reflect the institution and view
+identifiers configured in:</p>
+<pre class="text"><code>build-settings.env</code></pre>
+<h3 id="build-verification">Build Verification</h3>
+<p>After running the build:</p>
+<ol type="1">
+<li>Confirm that the command completed successfully.</li>
+<li>Inspect the <code>dist/</code> directory.</li>
+<li>Locate the generated customization ZIP.</li>
+<li>Verify that its naming and configuration correspond to the intended
+institution and view.</li>
+<li>Inspect the ZIP contents if necessary.</li>
+</ol>
+<p>Do not assume that a successful build guarantees a working
+customization.</p>
+<p>Compilation verifies the build process, not the runtime behavior
+inside NDE.</p>
+<h3 id="build-troubleshooting">Build Troubleshooting</h3>
+<p>If the build fails, check:</p>
+<ul>
+<li>Node.js version</li>
+<li>npm version</li>
+<li>Angular compatibility</li>
+<li>Dependency installation</li>
+<li>TypeScript compilation errors</li>
+<li>Missing imports</li>
+<li>Incorrect configuration</li>
+<li>Build script errors</li>
+</ul>
+<p>Avoid changing multiple dependencies simultaneously while
+troubleshooting.</p>
+<p>See <a href="troubleshooting.md">Troubleshooting</a>.</p>
+<hr />
+<h2 id="local-development-and-testing">10. Local Development and
+Testing</h2>
+<p>The June 2025 presentation identifies two local testing
+approaches:</p>
+<ol type="1">
+<li><code>useLocalCustomPackage</code> URL-parameter testing</li>
+<li>Proxy-based testing</li>
+</ol>
+<p>Both approaches are intended to help developers validate
+customizations before uploading them to the target view.</p>
+<p>The presentation identifies these testing methods but does not
+provide their complete configuration.</p>
+<h3 id="testing-with-uselocalcustompackage">10.1 Testing with
+useLocalCustomPackage</h3>
+<p>The presentation refers to the URL parameter:</p>
+<pre class="text"><code>useLocalCustomPackage</code></pre>
+<p>The parameter is used as part of a local customization testing
+workflow.</p>
+<p>A commonly referenced form is:</p>
+<pre class="text"><code>useLocalCustomPackage=true</code></pre>
+<p>However, the supplied presentations do not establish the complete URL
+syntax, required local server configuration, or exact runtime
+behavior.</p>
+<p><strong>Do not assume that adding this parameter to an arbitrary NDE
+URL is sufficient to load a local package.</strong></p>
+<p>Consult the matching Custom Module repository instructions for:</p>
+<ul>
+<li>Required development server</li>
+<li>Local package location</li>
+<li>URL format</li>
+<li>Port configuration</li>
+<li>Browser requirements</li>
+<li>Any necessary supporting settings</li>
+</ul>
+<h3 id="proxy-based-testing">10.2 Proxy-Based Testing</h3>
+<p>The June 2025 presentation also identifies proxy-based local
+testing.</p>
+<p>Conceptually, this approach allows developers to work with local
+customization resources while testing against an NDE environment.</p>
+<p>The exact proxy configuration is not documented in the supplied
+presentations.</p>
+<p>Therefore, this guide does not prescribe a proxy command or
+configuration file.</p>
+<p>Follow the instructions provided by the compatible Custom Module
+project.</p>
+<h3 id="choosing-a-testing-method">Choosing a Testing Method</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 23%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+<th>Documentation Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>useLocalCustomPackage</td>
+<td>Test a local customization package</td>
+<td>Mentioned in June 2025; full setup requires verification</td>
+</tr>
+<tr>
+<td>Proxy mode</td>
+<td>Test through a local proxy workflow</td>
+<td>Mentioned in June 2025; full setup requires verification</td>
+</tr>
+<tr>
+<td>Uploaded package</td>
+<td>Validate the generated package in the target view</td>
+<td>Documented as part of the deployment workflow</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="creating-the-first-custom-component">11. Creating the First
+Custom Component</h2>
+<p>Once the development environment is working, developers can create an
+Angular component.</p>
+<p>The June 2025 presentation demonstrates:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ng</span> g c NdeRecommendationCustom</span></code></pre></div>
+<p>This command generates an Angular component using Angular CLI.</p>
+<p>The generated files and component registration behavior depend on the
+Angular project version.</p>
+<h3 id="example-component">Example Component</h3>
+<p>The June 2025 presentation shows a component with the selector:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>selector<span class="op">:</span> <span class="st">&#39;nde-recommendations-custom&#39;</span></span></code></pre></div>
+<p>The custom component is then associated with an NDE extension point
+through component mapping.</p>
+<h3 id="important-distinction">Important Distinction</h3>
+<p>Creating an Angular component does not automatically integrate it
+into NDE.</p>
+<p>The developer must also:</p>
+<ol type="1">
+<li>Identify a supported NDE extension point.</li>
+<li>Determine the correct customization selector.</li>
+<li>Configure the component mapping.</li>
+<li>Build the customization package.</li>
+<li>Test the component in NDE.</li>
+</ol>
+<h3 id="historical-command-difference">Historical Command
+Difference</h3>
+<p>The August 2024 presentation uses:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ng</span> g c NdeRecommendationCustom <span class="at">--module</span><span class="op">=</span>custom1-module</span></code></pre></div>
+<p>The June 2025 presentation uses:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ng</span> g c NdeRecommendationCustom</span></code></pre></div>
+<p>Follow the command appropriate to the checked-out project
+structure.</p>
+<p>Do not combine instructions from different Angular project
+generations without checking compatibility.</p>
+<p>See <a href="components-and-selectors.md">Components and
+Selectors</a>.</p>
+<hr />
+<h2 id="preparing-for-component-mapping">12. Preparing for Component
+Mapping</h2>
+<p>The June 2025 presentation identifies:</p>
+<pre class="text"><code>customComponentMappings.ts</code></pre>
+<p>as the file used to associate custom Angular components with NDE
+customization selectors.</p>
+<p>The mapping uses a TypeScript <code>Map</code>.</p>
+<p>Example:</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> selectorComponentMap <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">any</span><span class="op">&gt;</span>([</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  [</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;nde-recommendations&#39;</span><span class="op">,</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    NdeRecommendationsCustomComponent</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>])<span class="op">;</span></span></code></pre></div>
+<p>This is a source-derived example.</p>
+<p>It is not a complete standalone implementation.</p>
+<p>The component must be imported and registered according to the
+project’s requirements.</p>
+<p>The selector must correspond to an actual supported NDE extension
+point.</p>
+<h3 id="placement-options">Placement Options</h3>
+<p>The June 2025 presentation documents:</p>
+<table>
+<thead>
+<tr>
+<th>Suffix</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-before</code></td>
+<td>Insert before the NDE component</td>
+</tr>
+<tr>
+<td><code>-after</code></td>
+<td>Insert after the NDE component</td>
+</tr>
+<tr>
+<td><code>-top</code></td>
+<td>Insert as the first element inside the component</td>
+</tr>
+<tr>
+<td><code>-bottom</code></td>
+<td>Insert as the last element inside the component</td>
+</tr>
+<tr>
+<td>No suffix</td>
+<td>Replace the NDE component</td>
+</tr>
+</tbody>
+</table>
+<p>Placement support must be verified against the target NDE
+release.</p>
+<p>Detailed implementation instructions are provided in <a
+href="components-and-selectors.md">Components and Selectors</a>.</p>
+<hr />
+<h2 id="standard-branding-without-angular-development">13. Standard
+Branding Without Angular Development</h2>
+<p>Not every customization requires the advanced development
+environment.</p>
+<p>For visual customization, institutions can use the standard NDE
+customization template.</p>
+<p>The 2025 Best Practices presentation documents obtaining this
+template through View Configuration.</p>
+<h3 id="standard-package-structure">Standard Package Structure</h3>
+<p>The template contains a view-specific directory.</p>
+<p>The view identifier follows the format:</p>
+<pre class="text"><code>&lt;institution_code&gt;-&lt;view_code&gt;</code></pre>
+<p>Customization assets are placed under:</p>
+<pre class="text"><code>assets/</code></pre>
+<p>For example:</p>
+<pre class="text"><code>&lt;institution_code&gt;-&lt;view_code&gt;/
+└── assets/
+    ├── css/
+    ├── header-footer/
+    ├── homepage/
+    ├── icons/
+    ├── images/
+    └── js/</code></pre>
+<p>Standard branding does not require compiling Angular components.</p>
+<p>For these changes, use the appropriate standard customization package
+rather than introducing unnecessary Angular code.</p>
+<p>See:</p>
+<ul>
+<li><a href="themes-and-branding.md">Themes and Branding</a></li>
+<li><a href="homepage-header-footer.md">Homepage, Header, and
+Footer</a></li>
+<li><a href="icons-and-images.md">Icons and Images</a></li>
+</ul>
+<hr />
+<h2 id="development-environment-verification">14. Development
+Environment Verification</h2>
+<p>Before beginning advanced customization development, verify the
+environment.</p>
+<h3 id="tools">Tools</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Git is installed.</label></li>
+<li><label><input type="checkbox" />Node.js is installed.</label></li>
+<li><label><input type="checkbox" />npm is installed.</label></li>
+<li><label><input type="checkbox" />Node.js is compatible with the
+selected project.</label></li>
+<li><label><input type="checkbox" />Angular CLI is available through the
+project.</label></li>
+<li><label><input type="checkbox" />Visual Studio Code or another
+suitable editor is available.</label></li>
+</ul>
+<h3 id="project">Project</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />The Custom Module project has been
+obtained.</label></li>
+<li><label><input type="checkbox" />The target repository revision is
+recorded.</label></li>
+<li><label><input type="checkbox" />Project documentation has been
+reviewed.</label></li>
+<li><label><input type="checkbox" />Dependencies are installed
+successfully.</label></li>
+<li><label><input type="checkbox" />Institution and view identifiers are
+configured.</label></li>
+<li><label><input type="checkbox" />No unexpected dependency changes
+were introduced.</label></li>
+</ul>
+<h3 id="build">Build</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code>npm run build</code> completes
+successfully.</label></li>
+<li><label><input type="checkbox" />The expected output appears in
+<code>dist/</code>.</label></li>
+<li><label><input type="checkbox" />The generated ZIP corresponds to the
+intended institution and view.</label></li>
+<li><label><input type="checkbox" />The package structure has been
+inspected.</label></li>
+</ul>
+<h3 id="testing">Testing</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />A supported local testing method is
+configured.</label></li>
+<li><label><input type="checkbox" />The customization package can be
+loaded.</label></li>
+<li><label><input type="checkbox" />Browser console errors have been
+reviewed.</label></li>
+<li><label><input type="checkbox" />Custom components render at their
+intended extension points.</label></li>
+<li><label><input type="checkbox" />The behavior has been tested in the
+target NDE environment.</label></li>
+</ul>
+<hr />
+<h2 id="common-setup-problems">15. Common Setup Problems</h2>
+<h3 id="npm-install-fails">npm install Fails</h3>
+<p>Possible causes:</p>
+<ul>
+<li>Incompatible Node.js version</li>
+<li>Dependency conflicts</li>
+<li>Registry or network issues</li>
+<li>Unsupported package versions</li>
+</ul>
+<p>Recommended approach:</p>
+<ol type="1">
+<li>Read the exact npm error.</li>
+<li>Check the Node.js version.</li>
+<li>Compare it with project requirements.</li>
+<li>Verify the package configuration.</li>
+<li>Avoid arbitrary major-version upgrades.</li>
+</ol>
+<h3 id="angular-cli-version-mismatch">Angular CLI Version Mismatch</h3>
+<p>Possible cause:</p>
+<p>The installed Angular CLI version differs from the version expected
+by the project.</p>
+<p>Recommended approach:</p>
+<p>Use the CLI version declared by the project.</p>
+<p>Prefer the locally installed CLI when appropriate.</p>
+<h3 id="build-completes-but-no-zip-appears">Build Completes but No ZIP
+Appears</h3>
+<p>Check:</p>
+<ol type="1">
+<li>Build output messages.</li>
+<li>The configured output directory.</li>
+<li>Institution and view settings.</li>
+<li>Build scripts in <code>package.json</code>.</li>
+<li>The repository’s build instructions.</li>
+</ol>
+<p>The June 2025 presentation expects output under <code>dist/</code>,
+but the exact output layout may vary between project versions.</p>
+<h3 id="custom-component-does-not-appear">Custom Component Does Not
+Appear</h3>
+<p>Check:</p>
+<ol type="1">
+<li>Whether the target component exposes a supported extension
+point.</li>
+<li>Whether the selector is correct.</li>
+<li>Whether the custom component is registered.</li>
+<li>Whether the component mapping is correct.</li>
+<li>Whether the correct package was built and loaded.</li>
+</ol>
+<h3 id="local-testing-does-not-work">Local Testing Does Not Work</h3>
+<p>Check:</p>
+<ul>
+<li>The local testing method is configured correctly.</li>
+<li>Required development services are running.</li>
+<li>The URL parameters are correct.</li>
+<li>Proxy settings match the project instructions.</li>
+<li>Browser network requests complete successfully.</li>
+</ul>
+<p>Do not assume that a successful Angular build confirms local runtime
+integration.</p>
+<hr />
+<h2 id="recommended-development-practices">16. Recommended Development
+Practices</h2>
+<h3 id="keep-the-environment-reproducible">Keep the Environment
+Reproducible</h3>
+<p>Record the versions of:</p>
+<ul>
+<li>Node.js</li>
+<li>npm</li>
+<li>Angular</li>
+<li>Custom Module repository</li>
+<li>NDE release</li>
+</ul>
+<h3 id="use-version-control">Use Version Control</h3>
+<p>Keep custom components and configuration changes under Git.</p>
+<p>Avoid committing generated files unless the repository workflow
+requires them.</p>
+<h3 id="preserve-working-configurations">Preserve Working
+Configurations</h3>
+<p>Before changing build configuration or dependencies, preserve the
+last known working version.</p>
+<h3 id="separate-development-and-production">Separate Development and
+Production</h3>
+<p>Test customizations before deploying them to a production view.</p>
+<h3 id="avoid-unnecessary-dependency-upgrades">Avoid Unnecessary
+Dependency Upgrades</h3>
+<p>Do not upgrade Angular or Webpack dependencies merely because newer
+versions are available.</p>
+<p>Compatibility with the target NDE environment is more important than
+using the latest versions.</p>
+<h3 id="verify-runtime-behavior">Verify Runtime Behavior</h3>
+<p>A successful build is only one validation step.</p>
+<p>The customization must also load and behave correctly inside NDE.</p>
+<hr />
+<h2 id="quick-setup-reference">17. Quick Setup Reference</h2>
+<p>For developers familiar with Angular, the essential setup sequence
+is:</p>
+<h3 id="clone-the-project">Clone the Project</h3>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ExLibrisGroup/customModule.git</span></code></pre></div>
+<h3 id="enter-the-project-directory">Enter the Project Directory</h3>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> customModule</span></code></pre></div>
+<h3 id="review-the-project">Review the Project</h3>
+<p>Inspect:</p>
+<pre class="text"><code>README.md
+package.json
+build-settings.env</code></pre>
+<h3 id="install-dependencies">Install Dependencies</h3>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span></code></pre></div>
+<h3 id="configure-the-target">Configure the Target</h3>
+<p>Edit:</p>
+<pre class="text"><code>build-settings.env</code></pre>
+<p>Set the institution and view identifiers according to the repository
+instructions.</p>
+<h3 id="build-1">Build</h3>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span></code></pre></div>
+<h3 id="verify-output">Verify Output</h3>
+<p>Inspect:</p>
+<pre class="text"><code>dist/</code></pre>
+<p>Confirm that the expected customization ZIP was generated.</p>
+<h3 id="test">Test</h3>
+<p>Use a supported local testing workflow or upload the package to an
+appropriate test view.</p>
+<hr />
+<h2 id="references">18. References</h2>
+<h3 id="nde-customization-concept-june-2025">NDE Customization Concept,
+June 2025</h3>
+<p>Primary source for:</p>
+<ul>
+<li>Angular 19 architecture</li>
+<li>Custom Module repository</li>
+<li>Development environment setup</li>
+<li><code>build-settings.env</code></li>
+<li><code>npm install</code></li>
+<li><code>npm run build</code></li>
+<li>Distribution ZIP generation</li>
+<li>Local testing methods</li>
+<li>Angular component generation</li>
+<li>Component mapping</li>
+</ul>
+<p>Relevant slides: 4, 11–14, 17–20.</p>
+<h3 id="nde-customization-concept-august-12-2024">NDE Customization
+Concept, August 12, 2024</h3>
+<p>Historical source for:</p>
+<ul>
+<li>Angular 16</li>
+<li>Earlier component generation syntax</li>
+<li>Earlier module-based component mapping</li>
+<li>Development setup workflow</li>
+</ul>
+<p>Relevant slides: 4, 11–14, 17–19.</p>
+<h3 id="nde-customization-best-practices-2025">NDE Customization Best
+Practices, 2025</h3>
+<p>Primary source for:</p>
+<ul>
+<li>Standard branding packages</li>
+<li>Advanced customization packages</li>
+<li>Customization assets</li>
+<li>Development workflow overview</li>
+<li>Material 3 theming requirements</li>
+</ul>
+<p>Relevant slides: 3–9.</p>
+<h3 id="official-development-repository">Official Development
+Repository</h3>
+<p><a href="https://github.com/ExLibrisGroup/customModule">Ex Libris NDE
+Custom Module</a></p>
+<h3 id="next-steps">Next Steps</h3>
+<p>Once the environment is configured and the initial build succeeds,
+continue with:</p>
+<p><a href="components-and-selectors.md">Components and
+Selectors</a></p>
+</body>
+</html>
